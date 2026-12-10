@@ -64,7 +64,7 @@ These tags are model-made too, and the line is a judgement. Answers ("yes, it's 
    Confidence is stored per thought.
 3. **Links are judgements.** A link means the thought plausibly prompted that CoMind action, based on timing and content. It is not an observed causal fact, and some actions that follow speech were left unlinked when the trigger was unclear.
 4. **Questions and acknowledgements presuppose the conversation** (for example "I wonder which ingredient the leader needs"). Together they are 1,774 thoughts, or 28%. Whether a model should see them in the silent setting is an open design decision.
-5. **Left = leader is checked for one session only.** Two handovers in cdd2114f (about 48.6 s and 97.6 s) were looked at in the ego video and match the converter's direction. The flag is still unset in the files, and the other sessions are unchecked.
+5. **Left = leader is checked on a sample.** 20 handovers in 10 sessions were checked in the ego video: 16 match the converter's direction, none contradicts it, and 4 are unclear. See "Left = leader check" in [../seed/README.md](../seed/README.md). The flag is still unset in the files.
 6. **Off-task and setup talk** (chat, comments about the glasses or camera, observers joining in) was dropped, not rewritten. Some sessions also include a third person or an experimenter.
 
 ## Attribution
