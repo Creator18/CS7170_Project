@@ -28,10 +28,10 @@ All runs score the mc_v2 items: three five-option questions per leader instructi
 | test | action | 21 | 6 | 0.006 |
 | test | object | 20 | 12 | 0.22 |
 | test | all three | 11 | 0 | 0.001 |
-| dev + test | step | 50 | 18 | 0.0001 |
+| dev + test | step | 50 | 18 | < 0.001 |
 | dev + test | action | 31 | 11 | 0.003 |
 | dev + test | object | 27 | 18 | 0.23 |
-| dev + test | all three | 17 | 1 | 0.0001 |
+| dev + test | all three | 17 | 1 | < 0.001 |
 
 ## Reading
 
