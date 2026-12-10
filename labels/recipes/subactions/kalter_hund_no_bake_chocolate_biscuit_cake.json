@@ -1,0 +1,585 @@
+{
+ "version": "0.1.0",
+ "dish_id": "kalter_hund_no_bake_chocolate_biscuit_cake",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "drawer",
+  "fridge",
+  "stove",
+  "table"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_biscuit",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_biscuit",
+    "cue": "hand takes packet of butter biscuits"
+   },
+   {
+    "verb": "grab",
+    "object": "i_fat",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_fat",
+    "cue": "hand takes block of coconut fat"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cocoa",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cocoa",
+    "cue": "hand takes cocoa powder"
+   },
+   {
+    "verb": "grab",
+    "object": "i_chocolate",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_chocolate",
+    "cue": "hand takes dark chocolate"
+   },
+   {
+    "verb": "grab",
+    "object": "i_sugar",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_sugar",
+    "cue": "hand takes icing sugar"
+   },
+   {
+    "verb": "grab",
+    "object": "i_vanilla",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_vanilla",
+    "cue": "hand takes vanilla extract"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "hand takes salt"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door swings shut"
+   },
+   {
+    "verb": "place",
+    "object": "i_biscuit",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of pantry items set on counter"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_milk",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_milk",
+    "cue": "hand takes milk"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door swings shut"
+   },
+   {
+    "verb": "place",
+    "object": "i_milk",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "milk set on counter"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "small saucepan taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "heatproof bowl taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_loaf",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_loaf",
+    "cue": "loaf tin taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_paper",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_paper",
+    "cue": "baking paper taken out"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard closes"
+   },
+   {
+    "verb": "open",
+    "object": "drawer",
+    "target": null,
+    "hands": "one",
+    "look_at": "drawer",
+    "cue": "drawer opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_whisk",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_whisk",
+    "cue": "whisk taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula taken out"
+   },
+   {
+    "verb": "close",
+    "object": "drawer",
+    "target": null,
+    "hands": "one",
+    "look_at": "drawer",
+    "cue": "drawer closes"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "grab",
+    "object": "e_paper",
+    "target": "e_loaf",
+    "hands": "two",
+    "look_at": "e_paper",
+    "cue": "baking paper unrolled"
+   },
+   {
+    "verb": "place",
+    "object": "e_paper",
+    "target": "e_loaf",
+    "hands": "two",
+    "look_at": "e_loaf",
+    "cue": "paper laid in tin"
+   },
+   {
+    "verb": "press",
+    "object": "e_paper",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "paper pressed into corners"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_chocolate",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "dark chocolate set on counter"
+   },
+   {
+    "verb": "cut",
+    "object": "i_chocolate",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "i_chocolate",
+    "cue": "knife chops chocolate into small pieces"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "saucepan set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner glows on low"
+   },
+   {
+    "verb": "add",
+    "object": "i_fat",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "coconut fat dropped in pan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "fat stirred while melting"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "fat turns to clear liquid"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner switched off"
+   },
+   {
+    "verb": "add",
+    "object": "i_chocolate",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "chopped chocolate tipped in"
+   },
+   {
+    "verb": "whisk",
+    "object": "i_chocolate",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_whisk",
+    "cue": "chocolate whisked until melted and glossy"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "grab",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "heatproof bowl pulled in front"
+   },
+   {
+    "verb": "pour",
+    "object": "e_pan",
+    "target": "e_bowl",
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "melted chocolate poured into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_cocoa",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "cocoa sifted into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_sugar",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "icing sugar sifted into bowl"
+   },
+   {
+    "verb": "pour",
+    "object": "i_milk",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "milk poured in"
+   },
+   {
+    "verb": "add",
+    "object": "i_vanilla",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "vanilla extract added"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "pinch of salt added"
+   },
+   {
+    "verb": "whisk",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_whisk",
+    "cue": "whisk blends mixture smooth"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "place",
+    "object": "e_bowl",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "heatproof bowl set aside on counter"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_bowl",
+    "cue": "bowl sits undisturbed"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula picked up"
+   },
+   {
+    "verb": "pour",
+    "object": "e_bowl",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "chocolate poured into tin"
+   },
+   {
+    "verb": "spread",
+    "object": "e_spatula",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "chocolate spread thin"
+   },
+   {
+    "verb": "grab",
+    "object": "i_biscuit",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "i_biscuit",
+    "cue": "biscuits taken from packet"
+   },
+   {
+    "verb": "place",
+    "object": "i_biscuit",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "biscuits laid in a layer"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "pour",
+    "object": "e_bowl",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "chocolate poured over biscuits"
+   },
+   {
+    "verb": "spread",
+    "object": "e_spatula",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "chocolate spread over layer"
+   },
+   {
+    "verb": "place",
+    "object": "i_biscuit",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "next biscuit layer laid down"
+   },
+   {
+    "verb": "pour",
+    "object": "e_bowl",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "more chocolate poured"
+   },
+   {
+    "verb": "spread",
+    "object": "e_spatula",
+    "target": "e_loaf",
+    "hands": "one",
+    "look_at": "e_loaf",
+    "cue": "final chocolate layer smoothed"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opens"
+   },
+   {
+    "verb": "place",
+    "object": "e_loaf",
+    "target": "fridge",
+    "hands": "two",
+    "look_at": "fridge",
+    "cue": "tin slid onto shelf"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door closes"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "fridge",
+    "cue": "time passes"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "grab",
+    "object": "e_loaf",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "e_loaf",
+    "cue": "cake lifted out by the paper"
+   },
+   {
+    "verb": "peel",
+    "object": "e_paper",
+    "target": "e_loaf",
+    "hands": "two",
+    "look_at": "e_paper",
+    "cue": "paper peeled off the cake"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "cut",
+    "object": "e_loaf",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "e_loaf",
+    "cue": "knife slices the cake"
+   },
+   {
+    "verb": "cut",
+    "object": "e_loaf",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "e_loaf",
+    "cue": "second slice cut"
+   },
+   {
+    "verb": "move",
+    "object": "e_loaf",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "slices carried to the table"
+   }
+  ]
+ }
+}

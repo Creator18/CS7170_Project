@@ -1,0 +1,974 @@
+{
+ "version": "0.1.0",
+ "dish_id": "baked_eggs_with_mushrooms_creme_fraiche_and_cheese_with_gree",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "fridge",
+  "sink",
+  "stove",
+  "table",
+  "tap"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_egg",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_egg",
+    "cue": "hand closes around eggs"
+   },
+   {
+    "verb": "grab",
+    "object": "i_mush",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_mush",
+    "cue": "hand closes around mushrooms"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cf",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cf",
+    "cue": "hand closes around creme fraiche"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cheese",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cheese",
+    "cue": "hand closes around grated Gruyere or cheddar cheese"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "hand closes around butter"
+   },
+   {
+    "verb": "place",
+    "object": "i_butter",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge swings shut"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_lettuce",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_lettuce",
+    "cue": "hand closes around lettuce"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge swings shut"
+   },
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oil",
+    "cue": "hand closes around olive oil"
+   },
+   {
+    "verb": "grab",
+    "object": "i_vin",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_vin",
+    "cue": "hand closes around white wine vinegar"
+   },
+   {
+    "verb": "grab",
+    "object": "i_mustard",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_mustard",
+    "cue": "hand closes around Dijon mustard"
+   },
+   {
+    "verb": "place",
+    "object": "i_mustard",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "lettuce and bottles set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard swings shut"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_shallot",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_shallot",
+    "cue": "hand closes around shallot"
+   },
+   {
+    "verb": "grab",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "hand closes around garlic"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "hand closes around frying pan"
+   },
+   {
+    "verb": "grab",
+    "object": "e_dish",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_dish",
+    "cue": "hand closes around baking dish"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "hand closes around cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "hand closes around cheese grater"
+   },
+   {
+    "verb": "place",
+    "object": "e_grater",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard swings shut"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "reach",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "hand reaches toward oven"
+   },
+   {
+    "verb": "turn on",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven switched on"
+   },
+   {
+    "verb": "rotate",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "temperature dial turned to setting"
+   },
+   {
+    "verb": "wait",
+    "object": "e_oven",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_oven",
+    "cue": "oven display counts up to temperature"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "move",
+    "object": "i_mush",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "mushrooms carried to cutting board"
+   },
+   {
+    "verb": "clean",
+    "object": "i_mush",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_mush",
+    "cue": "damp cloth wipes dirt off mushrooms"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "cut",
+    "object": "i_mush",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_mush",
+    "cue": "knife slices mushrooms"
+   },
+   {
+    "verb": "place",
+    "object": "e_knife",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "knife set down on cutting board"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "peel",
+    "object": "i_shallot",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_shallot",
+    "cue": "shallot skin pulled off"
+   },
+   {
+    "verb": "peel",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "garlic cloves peeled"
+   },
+   {
+    "verb": "move",
+    "object": "i_shallot",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "shallot carried to cutting board"
+   },
+   {
+    "verb": "move",
+    "object": "i_garlic",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "garlic carried to cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "cut",
+    "object": "i_shallot",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_shallot",
+    "cue": "knife finely chops shallot"
+   },
+   {
+    "verb": "cut",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "knife finely chops garlic"
+   },
+   {
+    "verb": "place",
+    "object": "e_knife",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "knife set down on cutting board"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "hand closes around cheese grater"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cheese",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cheese",
+    "cue": "hand closes around block of cheese"
+   },
+   {
+    "verb": "grate",
+    "object": "i_cheese",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "e_grater",
+    "cue": "cheese rubbed along grater into shreds"
+   },
+   {
+    "verb": "place",
+    "object": "e_grater",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "grater set down on counter"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "frying pan set down on stove"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove switched on"
+   },
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "butter dropped into pan"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "butter melts and foams"
+   },
+   {
+    "verb": "add",
+    "object": "i_shallot",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "chopped shallot tipped into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "chopped garlic tipped into pan"
+   },
+   {
+    "verb": "move",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan shaken to move contents"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "shallot softens and turns translucent"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "add",
+    "object": "i_mush",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "sliced mushrooms tipped into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_thyme",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "thyme leaves sprinkled into pan"
+   },
+   {
+    "verb": "move",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan shaken to turn mushrooms"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "mushrooms sizzle and brown"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "salt sprinkled over mushrooms"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pepper sprinkled over mushrooms"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "pour",
+    "object": "i_cf",
+    "target": "e_pan",
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "creme fraiche poured into pan"
+   },
+   {
+    "verb": "move",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan swirled to mix creme fraiche into mushrooms"
+   },
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove switched off"
+   },
+   {
+    "verb": "grab",
+    "object": "e_dish",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_dish",
+    "cue": "hand pulls baking dish close"
+   },
+   {
+    "verb": "pour",
+    "object": "i_mush",
+    "target": "e_dish",
+    "hands": "two",
+    "look_at": "e_dish",
+    "cue": "creamy mushrooms tipped into baking dish"
+   },
+   {
+    "verb": "spread",
+    "object": "i_mush",
+    "target": "e_dish",
+    "hands": "one",
+    "look_at": "e_dish",
+    "cue": "mushroom mixture spread out evenly in dish"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "press",
+    "object": "i_mush",
+    "target": "e_dish",
+    "hands": "one",
+    "look_at": "e_dish",
+    "cue": "spoon back presses a well into the mushrooms"
+   },
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_dish",
+    "hands": "two",
+    "look_at": "e_dish",
+    "cue": "egg cracked into a well"
+   },
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_dish",
+    "hands": "two",
+    "look_at": "e_dish",
+    "cue": "second egg cracked into another well"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "add",
+    "object": "i_cheese",
+    "target": "e_dish",
+    "hands": "one",
+    "look_at": "e_dish",
+    "cue": "grated cheese sprinkled over the top"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_dish",
+    "hands": "one",
+    "look_at": "e_dish",
+    "cue": "pinch of salt over the eggs"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_dish",
+    "hands": "one",
+    "look_at": "e_dish",
+    "cue": "pepper ground over the eggs"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opens"
+   },
+   {
+    "verb": "place",
+    "object": "e_dish",
+    "target": "e_oven",
+    "hands": "two",
+    "look_at": "e_oven",
+    "cue": "baking dish slid onto oven rack"
+   },
+   {
+    "verb": "close",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door swings shut"
+   },
+   {
+    "verb": "wait",
+    "object": "e_oven",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_oven",
+    "cue": "egg whites turn opaque through oven window"
+   },
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_dish",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_dish",
+    "cue": "hot dish lifted out of oven"
+   },
+   {
+    "verb": "place",
+    "object": "e_dish",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "baking dish set down on counter"
+   },
+   {
+    "verb": "close",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door swings shut"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "move",
+    "object": "i_lettuce",
+    "target": "sink",
+    "hands": "two",
+    "look_at": "sink",
+    "cue": "lettuce carried to sink"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap switched on"
+   },
+   {
+    "verb": "wash",
+    "object": "i_lettuce",
+    "target": "tap",
+    "hands": "two",
+    "look_at": "i_lettuce",
+    "cue": "lettuce rinsed under running water"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap switched off"
+   },
+   {
+    "verb": "pour",
+    "object": "i_lettuce",
+    "target": "e_spin",
+    "hands": "two",
+    "look_at": "e_spin",
+    "cue": "wet leaves put into salad spinner"
+   },
+   {
+    "verb": "rotate",
+    "object": "e_spin",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spin",
+    "cue": "spinner handle cranked round"
+   },
+   {
+    "verb": "other",
+    "object": "i_lettuce",
+    "target": "e_bowl",
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "dried leaves torn by hand into salad bowl"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "grab",
+    "object": "e_jar",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_jar",
+    "cue": "hand closes around small bowl for dressing"
+   },
+   {
+    "verb": "add",
+    "object": "i_vin",
+    "target": "e_jar",
+    "hands": "one",
+    "look_at": "e_jar",
+    "cue": "vinegar poured into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_mustard",
+    "target": "e_jar",
+    "hands": "one",
+    "look_at": "e_jar",
+    "cue": "mustard spooned into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_jar",
+    "hands": "one",
+    "look_at": "e_jar",
+    "cue": "pinch of salt added"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_jar",
+    "hands": "one",
+    "look_at": "e_jar",
+    "cue": "pepper added"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_jar",
+    "hands": "one",
+    "look_at": "e_jar",
+    "cue": "olive oil poured into bowl"
+   },
+   {
+    "verb": "whisk",
+    "object": "e_jar",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_jar",
+    "cue": "fork whisks dressing until creamy"
+   }
+  ],
+  "s16": [
+   {
+    "verb": "move",
+    "object": "i_baguette",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "baguette carried toward cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_breadknife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_breadknife",
+    "cue": "hand closes around bread knife"
+   },
+   {
+    "verb": "cut",
+    "object": "i_baguette",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_baguette",
+    "cue": "knife slices through baguette"
+   },
+   {
+    "verb": "place",
+    "object": "e_breadknife",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "bread knife set down on cutting board"
+   }
+  ],
+  "s17": [
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opens"
+   },
+   {
+    "verb": "place",
+    "object": "i_baguette",
+    "target": "e_oven",
+    "hands": "two",
+    "look_at": "e_oven",
+    "cue": "baguette slices set on oven rack"
+   },
+   {
+    "verb": "close",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door swings shut"
+   },
+   {
+    "verb": "wait",
+    "object": "e_oven",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_oven",
+    "cue": "slices warm through oven window"
+   },
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_baguette",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_baguette",
+    "cue": "warm slices lifted out of oven"
+   },
+   {
+    "verb": "place",
+    "object": "i_baguette",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "baguette slices set on counter"
+   },
+   {
+    "verb": "turn off",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven switched off"
+   }
+  ],
+  "s18": [
+   {
+    "verb": "pour",
+    "object": "e_jar",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "dressing poured over salad leaves"
+   },
+   {
+    "verb": "mix",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "salad tossed until leaves are coated"
+   }
+  ],
+  "s19": [
+   {
+    "verb": "grab",
+    "object": "e_dish",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_dish",
+    "cue": "hands lift baking dish"
+   },
+   {
+    "verb": "move",
+    "object": "e_dish",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "baking dish carried to table"
+   },
+   {
+    "verb": "place",
+    "object": "e_dish",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "baking dish set down on table"
+   },
+   {
+    "verb": "move",
+    "object": "e_bowl",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "salad bowl carried to table"
+   },
+   {
+    "verb": "move",
+    "object": "i_baguette",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "baguette slices carried to table"
+   }
+  ]
+ }
+}

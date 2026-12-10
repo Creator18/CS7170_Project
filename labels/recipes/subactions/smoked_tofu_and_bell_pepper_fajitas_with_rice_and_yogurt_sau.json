@@ -1,0 +1,964 @@
+{
+ "version": "0.1.0",
+ "dish_id": "smoked_tofu_and_bell_pepper_fajitas_with_rice_and_yogurt_sau",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "drawer",
+  "fridge",
+  "oven",
+  "plate rack",
+  "stove",
+  "table",
+  "tap"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_tofu",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_tofu",
+    "cue": "hand takes smoked tofu"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pepper",
+    "cue": "hand takes bell peppers"
+   },
+   {
+    "verb": "grab",
+    "object": "i_lime",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_lime",
+    "cue": "hand takes limes"
+   },
+   {
+    "verb": "grab",
+    "object": "i_yogurt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_yogurt",
+    "cue": "hand takes tub of yogurt"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cilantro",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cilantro",
+    "cue": "hand takes cilantro"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door swings shut"
+   },
+   {
+    "verb": "place",
+    "object": "i_tofu",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of fridge items set on counter"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_onion",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_onion",
+    "cue": "hand takes red onion"
+   },
+   {
+    "verb": "grab",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "hand takes garlic"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cumin",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cumin",
+    "cue": "hand takes cumin"
+   },
+   {
+    "verb": "grab",
+    "object": "i_paprika",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_paprika",
+    "cue": "hand takes smoked paprika"
+   },
+   {
+    "verb": "grab",
+    "object": "i_chili",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_chili",
+    "cue": "hand takes chili powder"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oregano",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oregano",
+    "cue": "hand takes oregano"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oil",
+    "cue": "hand takes bottle of oil"
+   },
+   {
+    "verb": "grab",
+    "object": "i_tortilla",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_tortilla",
+    "cue": "hand takes pack of tortillas"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "hand takes salt"
+   },
+   {
+    "verb": "grab",
+    "object": "i_rice",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_rice",
+    "cue": "hand takes bag of rice"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door swings shut"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "large frying pan taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "saucepan with lid taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "cutting board taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "bowls taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_sieve",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_sieve",
+    "cue": "sieve taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "fine grater taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_foil",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_foil",
+    "cue": "foil taken out"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard closes"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "place",
+    "object": "i_rice",
+    "target": "e_sieve",
+    "hands": "one",
+    "look_at": "e_sieve",
+    "cue": "long-grain rice put into sieve"
+   },
+   {
+    "verb": "move",
+    "object": "e_sieve",
+    "target": "tap",
+    "hands": "two",
+    "look_at": "tap",
+    "cue": "sieve carried to the tap"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "water runs over food"
+   },
+   {
+    "verb": "wash",
+    "object": "i_rice",
+    "target": "e_sieve",
+    "hands": "one",
+    "look_at": "e_sieve",
+    "cue": "long-grain rice rubbed under water"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap shut off"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "add",
+    "object": "i_rice",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "rinsed rice tipped into pot"
+   },
+   {
+    "verb": "pour",
+    "object": "i_rwater",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "water poured over rice"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "salt added"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "pot set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner glows"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "water comes to a boil"
+   },
+   {
+    "verb": "close",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "lid put on pot"
+   },
+   {
+    "verb": "rotate",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "flame turned low"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "lidded pot simmers"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_tofu",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "smoked tofu set on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_tofu",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_tofu",
+    "cue": "knife slices tofu into strips"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_pepper",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "bell peppers set on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_pepper",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_pepper",
+    "cue": "knife slices peppers into strips"
+   },
+   {
+    "verb": "place",
+    "object": "i_onion",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "red onion set on board"
+   },
+   {
+    "verb": "peel",
+    "object": "i_onion",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_onion",
+    "cue": "onion skin pulled off"
+   },
+   {
+    "verb": "cut",
+    "object": "i_onion",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_onion",
+    "cue": "knife slices onion into strips"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_garlic",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "garlic set on board"
+   },
+   {
+    "verb": "peel",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "garlic skin peeled off"
+   },
+   {
+    "verb": "cut",
+    "object": "i_garlic",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "knife minces garlic"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_cilantro",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "cilantro set on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_cilantro",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_cilantro",
+    "cue": "knife chops cilantro"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "place",
+    "object": "e_bowl",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "bowl set in front"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "fine grater picked up"
+   },
+   {
+    "verb": "grate",
+    "object": "i_garlic",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "a little garlic grated fine"
+   },
+   {
+    "verb": "add",
+    "object": "i_yogurt",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "yogurt spooned into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "grated garlic added"
+   },
+   {
+    "verb": "press",
+    "object": "i_lime",
+    "target": "e_bowl",
+    "hands": "two",
+    "look_at": "e_bowl",
+    "cue": "lime juice squeezed in"
+   },
+   {
+    "verb": "add",
+    "object": "i_cilantro",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "chopped cilantro added"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "pinch of salt added"
+   },
+   {
+    "verb": "mix",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula stirs yogurt sauce"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "place",
+    "object": "e_bowl",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "small bowl set in front"
+   },
+   {
+    "verb": "add",
+    "object": "i_cumin",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "cumin added to bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_paprika",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "smoked paprika added"
+   },
+   {
+    "verb": "add",
+    "object": "i_chili",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "chili powder added"
+   },
+   {
+    "verb": "add",
+    "object": "i_oregano",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "oregano added"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "pinch of salt added"
+   },
+   {
+    "verb": "mix",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula stirs spice mix"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "large frying pan set on a second burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner under pan switched on"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "vegetable oil runs into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_tofu",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "tofu strips laid in pan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula turns tofu strips"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "tofu turns crisp"
+   },
+   {
+    "verb": "move",
+    "object": "i_tofu",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "crisp tofu lifted out and set aside"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "more oil poured into hot pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pepper strips added"
+   },
+   {
+    "verb": "add",
+    "object": "i_onion",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "onion strips added"
+   },
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "minced garlic added"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula tosses vegetables"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "vegetable edges char"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "add",
+    "object": "i_tofu",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "crisp tofu returned to pan"
+   },
+   {
+    "verb": "pour",
+    "object": "e_bowl",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "spice mix poured over"
+   },
+   {
+    "verb": "press",
+    "object": "i_lime",
+    "target": "e_pan",
+    "hands": "two",
+    "look_at": "i_lime",
+    "cue": "lime squeezed into pan"
+   },
+   {
+    "verb": "mix",
+    "object": "e_spatula",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "filling tossed together"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "turn on",
+    "object": "oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "oven",
+    "cue": "oven switched on"
+   },
+   {
+    "verb": "grab",
+    "object": "e_foil",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_foil",
+    "cue": "foil sheet torn off"
+   },
+   {
+    "verb": "place",
+    "object": "i_tortilla",
+    "target": "e_foil",
+    "hands": "one",
+    "look_at": "e_foil",
+    "cue": "tortillas stacked on foil"
+   },
+   {
+    "verb": "close",
+    "object": "e_foil",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_foil",
+    "cue": "foil folded closed around stack"
+   },
+   {
+    "verb": "open",
+    "object": "oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "oven",
+    "cue": "oven door lowers"
+   },
+   {
+    "verb": "place",
+    "object": "e_foil",
+    "target": "oven",
+    "hands": "two",
+    "look_at": "oven",
+    "cue": "foil parcel slid onto rack"
+   },
+   {
+    "verb": "close",
+    "object": "oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "oven",
+    "cue": "oven door closes"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "oven",
+    "cue": "parcel warms in oven"
+   }
+  ],
+  "s16": [
+   {
+    "verb": "open",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "lid lifted off rice"
+   },
+   {
+    "verb": "add",
+    "object": "i_cilantro",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "chopped cilantro sprinkled in"
+   },
+   {
+    "verb": "press",
+    "object": "i_lime",
+    "target": "e_pot",
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "lime squeezed over rice"
+   },
+   {
+    "verb": "mix",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula fluffs rice and folds in cilantro"
+   }
+  ],
+  "s17": [
+   {
+    "verb": "grab",
+    "object": "plate rack",
+    "target": null,
+    "hands": "one",
+    "look_at": "plate rack",
+    "cue": "plate lifted from rack"
+   },
+   {
+    "verb": "place",
+    "object": "plate rack",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "plate set on counter"
+   },
+   {
+    "verb": "place",
+    "object": "i_tortilla",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "warm tortillas laid on plate"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "large frying pan picked up"
+   },
+   {
+    "verb": "move",
+    "object": "i_pepper",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "fajita filling spooned onto plate"
+   },
+   {
+    "verb": "add",
+    "object": "i_rice",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "rice spooned on plate"
+   },
+   {
+    "verb": "add",
+    "object": "i_yogurt",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "yogurt sauce spooned on plate"
+   },
+   {
+    "verb": "move",
+    "object": "plate rack",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "plate carried to the table"
+   }
+  ]
+ }
+}

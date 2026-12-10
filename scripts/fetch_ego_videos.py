@@ -7,7 +7,12 @@ mp4s/leader_trimmed_sync.mp4 and mp4s/helper_trimmed_sync.mp4 (110 files, 183.6 
 from the same server. Resumes partial files, verifies each file against the manifest hash,
 never deletes anything except its own .part file after it has been renamed into place.
 
-    python3 -I scripts/fetch_ego_videos.py --root /scratch/basu.ang/cs7170/comind/v1
+    python3 -I scripts/fetch_ego_videos.py --root $CS7170_ROOT/comind/v1
+
+--want picks other files from the manifest instead, e.g. the Aria eye-gaze and hand-tracking
+outputs for both people (about 118 MiB per session):
+
+    python3 -I scripts/fetch_ego_videos.py --root ... --want mps_leader_trimmed_vrs/eye_gaze/general_eye_gaze.csv,...
 """
 import argparse
 import hashlib
@@ -53,7 +58,9 @@ def fetch(url, dest, size, retries=6):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
-    root = Path(ap.parse_args().root)
+    ap.add_argument("--want", default=",".join(WANT), help="comma-separated manifest paths to fetch")
+    args = ap.parse_args()
+    root, want = Path(args.root), set(args.want.split(","))
     ids = (root / "split" / "train.txt").read_text().split()
     total = done = 0
     bad = []
@@ -61,7 +68,7 @@ def main():
         man = json.loads((root / "recordings" / rid / "healthcheck.json").read_text())
         algo = man.get("hash_algorithm", "sha256")
         for e in man["files"]:
-            if e["path"] not in WANT:
+            if e["path"] not in want:
                 continue
             dest = root / "recordings" / rid / e["path"]
             dest.parent.mkdir(parents=True, exist_ok=True)

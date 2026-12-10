@@ -1,0 +1,876 @@
+{
+ "version": "0.1.0",
+ "dish_id": "carrot_cake",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "fridge"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opening"
+   },
+   {
+    "verb": "grab",
+    "object": "i_egg",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_egg",
+    "cue": "eggs lifted from fridge shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_carrot",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_carrot",
+    "cue": "carrots lifted from fridge shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cc",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cc",
+    "cue": "cream cheese lifted from fridge shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "butter lifted from fridge shelf"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door closing"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opening"
+   },
+   {
+    "verb": "grab",
+    "object": "i_flour",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_flour",
+    "cue": "hands lift flour and brown sugar from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_oil",
+    "cue": "hands lift oil and baking powder from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_soda",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_soda",
+    "cue": "hands lift baking soda and cinnamon from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_nutmeg",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_nutmeg",
+    "cue": "hands lift nutmeg and salt from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_walnut",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_walnut",
+    "cue": "hands lift walnuts and icing sugar from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_vanilla",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_vanilla",
+    "cue": "vanilla extract lifted from shelf"
+   },
+   {
+    "verb": "place",
+    "object": "i_vanilla",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of pantry items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closing"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opening"
+   },
+   {
+    "verb": "grab",
+    "object": "e_tin",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_tin",
+    "cue": "tin in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_paper",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_paper",
+    "cue": "paper in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "grater in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_bowl1",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "bowl1 in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_bowl2",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "bowl2 in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_whisk",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_whisk",
+    "cue": "whisk in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_mixer",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_mixer",
+    "cue": "mixer in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_peeler",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_peeler",
+    "cue": "peeler in hand from cupboard"
+   },
+   {
+    "verb": "place",
+    "object": "e_peeler",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closing"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "reach",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "hand reaches oven knob"
+   },
+   {
+    "verb": "turn on",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven knob turned on"
+   },
+   {
+    "verb": "rotate",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "temperature dial set"
+   },
+   {
+    "verb": "wait",
+    "object": "e_oven",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_oven",
+    "cue": "oven display counting up"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "grab",
+    "object": "e_tin",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_tin",
+    "cue": "cake tin picked up"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "butter wrapper lifted"
+   },
+   {
+    "verb": "spread",
+    "object": "i_butter",
+    "target": "e_tin",
+    "hands": "one",
+    "look_at": "e_tin",
+    "cue": "butter smeared on tin walls"
+   },
+   {
+    "verb": "grab",
+    "object": "e_paper",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_paper",
+    "cue": "baking paper pulled from roll"
+   },
+   {
+    "verb": "cut",
+    "object": "e_paper",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "paper torn to length"
+   },
+   {
+    "verb": "place",
+    "object": "e_paper",
+    "target": "e_tin",
+    "hands": "two",
+    "look_at": "e_tin",
+    "cue": "paper pressed into tin"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "grab",
+    "object": "i_carrot",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_carrot",
+    "cue": "carrot picked up"
+   },
+   {
+    "verb": "grab",
+    "object": "e_peeler",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_peeler",
+    "cue": "peeler in hand"
+   },
+   {
+    "verb": "peel",
+    "object": "i_carrot",
+    "target": "e_peeler",
+    "hands": "two",
+    "look_at": "i_carrot",
+    "cue": "orange peel curling off"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "box grater steadied"
+   },
+   {
+    "verb": "grate",
+    "object": "i_carrot",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "e_grater",
+    "cue": "carrot shreds piling up"
+   },
+   {
+    "verb": "grate",
+    "object": "i_carrot",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "e_grater",
+    "cue": "carrot shreds piling higher"
+   },
+   {
+    "verb": "move",
+    "object": "i_carrot",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "grated carrot scooped into large bowl"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "grab",
+    "object": "i_walnut",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_walnut",
+    "cue": "walnuts picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_walnut",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "walnuts tipped into bowl"
+   },
+   {
+    "verb": "press",
+    "object": "i_walnut",
+    "target": "e_bowl2",
+    "hands": "two",
+    "look_at": "e_bowl2",
+    "cue": "walnuts crushed into rough pieces"
+   },
+   {
+    "verb": "move",
+    "object": "i_walnut",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "chopped walnuts tipped out and set aside"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "grab",
+    "object": "i_flour",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_flour",
+    "cue": "flour bag lifted"
+   },
+   {
+    "verb": "add",
+    "object": "i_flour",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "flour poured into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_bp",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "baking powder spooned in"
+   },
+   {
+    "verb": "add",
+    "object": "i_soda",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "baking soda spooned in"
+   },
+   {
+    "verb": "add",
+    "object": "i_cinnamon",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "cinnamon dusted on flour"
+   },
+   {
+    "verb": "add",
+    "object": "i_nutmeg",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "nutmeg added"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "salt pinched in"
+   },
+   {
+    "verb": "grab",
+    "object": "e_whisk",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_whisk",
+    "cue": "whisk in hand"
+   },
+   {
+    "verb": "whisk",
+    "object": "i_flour",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "whisk blending dry mix"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_bowl1",
+    "hands": "two",
+    "look_at": "e_bowl1",
+    "cue": "egg cracked on bowl edge"
+   },
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_bowl1",
+    "hands": "two",
+    "look_at": "e_bowl1",
+    "cue": "egg dropping into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_sugar",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "brown sugar poured in"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "oil streaming into bowl"
+   },
+   {
+    "verb": "whisk",
+    "object": "i_egg",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "whisk beating mixture"
+   },
+   {
+    "verb": "whisk",
+    "object": "i_egg",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "mixture turning smooth"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "pour",
+    "object": "i_flour",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "dry mix tipped over wet"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula in hand"
+   },
+   {
+    "verb": "mix",
+    "object": "i_flour",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "spatula folding flour in"
+   },
+   {
+    "verb": "add",
+    "object": "i_carrot",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "grated carrot added"
+   },
+   {
+    "verb": "add",
+    "object": "i_walnut",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "walnut pieces added"
+   },
+   {
+    "verb": "mix",
+    "object": "i_carrot",
+    "target": "e_bowl1",
+    "hands": "one",
+    "look_at": "e_bowl1",
+    "cue": "spatula folding batter"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "grab",
+    "object": "e_bowl1",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_bowl1",
+    "cue": "bowl of batter lifted"
+   },
+   {
+    "verb": "pour",
+    "object": "e_bowl1",
+    "target": "e_tin",
+    "hands": "two",
+    "look_at": "e_tin",
+    "cue": "batter pouring into tin"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_bowl1",
+    "target": "e_tin",
+    "hands": "one",
+    "look_at": "e_tin",
+    "cue": "spatula scraping bowl"
+   },
+   {
+    "verb": "spread",
+    "object": "e_bowl1",
+    "target": "e_tin",
+    "hands": "one",
+    "look_at": "e_tin",
+    "cue": "spatula smoothing batter"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door pulled open"
+   },
+   {
+    "verb": "place",
+    "object": "e_tin",
+    "target": "e_oven",
+    "hands": "two",
+    "look_at": "e_oven",
+    "cue": "tin slid onto rack"
+   },
+   {
+    "verb": "close",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door closed"
+   },
+   {
+    "verb": "wait",
+    "object": "e_oven",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_oven",
+    "cue": "cake rising behind oven glass"
+   },
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opened"
+   },
+   {
+    "verb": "grab",
+    "object": "e_tin",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_tin",
+    "cue": "hot tin lifted out"
+   },
+   {
+    "verb": "place",
+    "object": "e_tin",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "baked cake set on counter"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "wait",
+    "object": "e_tin",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_tin",
+    "cue": "cake sitting in tin"
+   },
+   {
+    "verb": "grab",
+    "object": "e_rack",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_rack",
+    "cue": "cooling rack picked up"
+   },
+   {
+    "verb": "place",
+    "object": "e_rack",
+    "target": "e_tin",
+    "hands": "one",
+    "look_at": "e_tin",
+    "cue": "rack laid over tin"
+   },
+   {
+    "verb": "flip",
+    "object": "e_tin",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_tin",
+    "cue": "tin flipped over onto rack"
+   },
+   {
+    "verb": "place",
+    "object": "e_tin",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "tin lifted away"
+   },
+   {
+    "verb": "wait",
+    "object": "e_rack",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_rack",
+    "cue": "cake cooling on rack"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "add",
+    "object": "i_cc",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "cream cheese scraped into bowl"
+   },
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "softened butter added"
+   },
+   {
+    "verb": "add",
+    "object": "i_icing",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "icing sugar sifted in"
+   },
+   {
+    "verb": "add",
+    "object": "i_vanilla",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "vanilla poured in"
+   },
+   {
+    "verb": "grab",
+    "object": "e_mixer",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_mixer",
+    "cue": "electric mixer lifted"
+   },
+   {
+    "verb": "turn on",
+    "object": "e_mixer",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_mixer",
+    "cue": "beaters start spinning"
+   },
+   {
+    "verb": "mix",
+    "object": "i_cc",
+    "target": "e_bowl2",
+    "hands": "two",
+    "look_at": "e_bowl2",
+    "cue": "beaters whipping frosting"
+   },
+   {
+    "verb": "turn off",
+    "object": "e_mixer",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_mixer",
+    "cue": "mixer switched off"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula picked up"
+   },
+   {
+    "verb": "scoop",
+    "object": "i_cc",
+    "target": "e_bowl2",
+    "hands": "one",
+    "look_at": "e_bowl2",
+    "cue": "spatula loaded with frosting"
+   },
+   {
+    "verb": "place",
+    "object": "i_cc",
+    "target": "e_rack",
+    "hands": "one",
+    "look_at": "e_rack",
+    "cue": "frosting dolloped on cake"
+   },
+   {
+    "verb": "spread",
+    "object": "i_cc",
+    "target": "e_rack",
+    "hands": "one",
+    "look_at": "e_rack",
+    "cue": "frosting smoothed across top"
+   },
+   {
+    "verb": "spread",
+    "object": "i_cc",
+    "target": "e_rack",
+    "hands": "one",
+    "look_at": "e_rack",
+    "cue": "frosting swept over sides"
+   }
+  ],
+  "s16": [
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "cake slicer lifted"
+   },
+   {
+    "verb": "cut",
+    "object": "e_rack",
+    "target": "e_rack",
+    "hands": "two",
+    "look_at": "e_rack",
+    "cue": "blade pressing into cake"
+   },
+   {
+    "verb": "cut",
+    "object": "e_rack",
+    "target": "e_rack",
+    "hands": "two",
+    "look_at": "e_rack",
+    "cue": "slice cut free"
+   },
+   {
+    "verb": "move",
+    "object": "e_rack",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "slice lifted on blade"
+   },
+   {
+    "verb": "place",
+    "object": "e_rack",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "slice set on plate"
+   }
+  ]
+ }
+}

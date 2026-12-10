@@ -1,0 +1,952 @@
+{
+ "version": "0.1.0",
+ "dish_id": "fresh_pasta_with_salmon_sauce",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "fridge",
+  "sink",
+  "stove",
+  "table",
+  "tap"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_egg",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_egg",
+    "cue": "hand closes around eggs"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salmon",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salmon",
+    "cue": "hand closes around salmon fillet"
+   },
+   {
+    "verb": "grab",
+    "object": "i_cream",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_cream",
+    "cue": "hand closes around heavy cream"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "hand closes around butter"
+   },
+   {
+    "verb": "grab",
+    "object": "i_lemon",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_lemon",
+    "cue": "hand closes around lemon"
+   },
+   {
+    "verb": "grab",
+    "object": "i_dill",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_dill",
+    "cue": "hand closes around fresh dill"
+   },
+   {
+    "verb": "place",
+    "object": "i_dill",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge swings shut"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_flour",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_flour",
+    "cue": "hand closes around 00 flour"
+   },
+   {
+    "verb": "grab",
+    "object": "i_shallot",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_shallot",
+    "cue": "hand closes around shallot"
+   },
+   {
+    "verb": "grab",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "hand closes around garlic"
+   },
+   {
+    "verb": "grab",
+    "object": "i_wine",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_wine",
+    "cue": "hand closes around dry white wine"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "hand closes around salt"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pepper",
+    "cue": "hand closes around black pepper"
+   },
+   {
+    "verb": "place",
+    "object": "i_pepper",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard swings shut"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "hand closes around pasta board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_fork",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_fork",
+    "cue": "hand closes around fork"
+   },
+   {
+    "verb": "grab",
+    "object": "e_roller",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_roller",
+    "cue": "hand closes around rolling pin"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "grab",
+    "object": "e_cboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "hand closes around cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "hand closes around large pot"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "hand closes around frying pan"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spider",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spider",
+    "cue": "hand closes around slotted spoon"
+   },
+   {
+    "verb": "grab",
+    "object": "e_wrap",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_wrap",
+    "cue": "hands pick up cling film and zester together"
+   },
+   {
+    "verb": "place",
+    "object": "e_wrap",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of equipment set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard swings shut"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "add",
+    "object": "i_flour",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "flour tipped out into a mound on the board"
+   },
+   {
+    "verb": "press",
+    "object": "i_flour",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "fingers press a well into the flour"
+   },
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "eggs cracked into the well"
+   },
+   {
+    "verb": "grab",
+    "object": "e_fork",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_fork",
+    "cue": "hand closes around fork"
+   },
+   {
+    "verb": "mix",
+    "object": "e_fork",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "fork beats the eggs in the well"
+   },
+   {
+    "verb": "mix",
+    "object": "e_fork",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "fork draws flour from the walls into the eggs"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "press",
+    "object": "e_board",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "heels of hands push dough forward"
+   },
+   {
+    "verb": "stretch",
+    "object": "e_board",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "dough folded back over itself"
+   },
+   {
+    "verb": "rotate",
+    "object": "e_board",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "dough turned a quarter turn"
+   },
+   {
+    "verb": "press",
+    "object": "e_board",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "dough pushed again until smooth"
+   },
+   {
+    "verb": "grab",
+    "object": "e_wrap",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_wrap",
+    "cue": "hand closes around cling film"
+   },
+   {
+    "verb": "apply",
+    "object": "e_wrap",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "cling film pulled tight around dough ball"
+   },
+   {
+    "verb": "wait",
+    "object": "e_board",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_board",
+    "cue": "wrapped dough rests on counter"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "grab",
+    "object": "e_roller",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_roller",
+    "cue": "hands close around rolling pin"
+   },
+   {
+    "verb": "roll",
+    "object": "e_roller",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "dough stretches thinner under pin"
+   },
+   {
+    "verb": "flip",
+    "object": "e_board",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "dough sheet turned over"
+   },
+   {
+    "verb": "add",
+    "object": "i_flour",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "flour dusted over the dough sheet"
+   },
+   {
+    "verb": "roll",
+    "object": "e_roller",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "dough rolled thin and even"
+   },
+   {
+    "verb": "place",
+    "object": "e_roller",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "rolling pin set down on counter"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "cut",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "knife slices the dough sheet into ribbons"
+   },
+   {
+    "verb": "place",
+    "object": "e_knife",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "knife set down beside the ribbons"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "sink",
+    "hands": "two",
+    "look_at": "sink",
+    "cue": "large pot set down in sink"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap switched on"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pot",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "pot fills with water"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap switched off"
+   },
+   {
+    "verb": "move",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "full pot carried to stove"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "pot set down on stove"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove switched on"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "salt dropped into water"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pot",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "water comes to a boil"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "move",
+    "object": "i_salmon",
+    "target": "e_cboard",
+    "hands": "two",
+    "look_at": "e_cboard",
+    "cue": "salmon carried to cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "peel",
+    "object": "i_salmon",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salmon",
+    "cue": "knife slides between skin and flesh and pulls skin off"
+   },
+   {
+    "verb": "cut",
+    "object": "i_salmon",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salmon",
+    "cue": "knife cuts salmon into cubes"
+   },
+   {
+    "verb": "place",
+    "object": "e_knife",
+    "target": "e_cboard",
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "knife set down on cutting board"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "peel",
+    "object": "i_shallot",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_shallot",
+    "cue": "shallot skin pulled off"
+   },
+   {
+    "verb": "peel",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "garlic cloves peeled"
+   },
+   {
+    "verb": "move",
+    "object": "i_shallot",
+    "target": "e_cboard",
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "shallot carried to cutting board"
+   },
+   {
+    "verb": "move",
+    "object": "i_garlic",
+    "target": "e_cboard",
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "garlic carried to cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "cut",
+    "object": "i_shallot",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_shallot",
+    "cue": "knife finely chops shallot"
+   },
+   {
+    "verb": "cut",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "knife finely chops garlic"
+   },
+   {
+    "verb": "place",
+    "object": "e_knife",
+    "target": "e_cboard",
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "knife set down on cutting board"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "move",
+    "object": "i_dill",
+    "target": "e_cboard",
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "dill carried to cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand closes around knife"
+   },
+   {
+    "verb": "cut",
+    "object": "i_dill",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_dill",
+    "cue": "knife chops dill"
+   },
+   {
+    "verb": "place",
+    "object": "e_knife",
+    "target": "e_cboard",
+    "hands": "one",
+    "look_at": "e_cboard",
+    "cue": "knife set down on cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_zester",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_zester",
+    "cue": "hand closes around zester"
+   },
+   {
+    "verb": "grab",
+    "object": "i_lemon",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_lemon",
+    "cue": "hand closes around lemon"
+   },
+   {
+    "verb": "grate",
+    "object": "i_lemon",
+    "target": "e_zester",
+    "hands": "two",
+    "look_at": "i_lemon",
+    "cue": "lemon rubbed along zester, fine zest falls off"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "frying pan set down on stove"
+   },
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "butter dropped into pan"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "butter melts and foams"
+   },
+   {
+    "verb": "add",
+    "object": "i_shallot",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "chopped shallot tipped into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "chopped garlic tipped into pan"
+   },
+   {
+    "verb": "move",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan shaken to move contents"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "shallot softens and turns translucent"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "pour",
+    "object": "i_wine",
+    "target": "e_pan",
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "white wine poured into pan"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "wine bubbles and reduces"
+   },
+   {
+    "verb": "pour",
+    "object": "i_cream",
+    "target": "e_pan",
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "cream poured into pan"
+   },
+   {
+    "verb": "move",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan swirled to blend cream and wine"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "sauce simmers gently"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "add",
+    "object": "i_salmon",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "salmon cubes slid into sauce"
+   },
+   {
+    "verb": "move",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan tilted to spoon sauce over salmon"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "salmon turns pale pink as it poaches"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "add",
+    "object": "e_board",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "pasta ribbons dropped from board into boiling water"
+   },
+   {
+    "verb": "stir",
+    "object": "e_spider",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "slotted spoon separates ribbons in pot"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pot",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "pasta floats and cooks"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "grab",
+    "object": "e_spider",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spider",
+    "cue": "hand closes around slotted spoon"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_spider",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "pasta lifted out of boiling water"
+   },
+   {
+    "verb": "move",
+    "object": "e_spider",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pasta carried over to sauce pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_lemon",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "lemon zest sprinkled over pasta"
+   },
+   {
+    "verb": "press",
+    "object": "i_lemon",
+    "target": "e_pan",
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "lemon squeezed so juice drips into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_dill",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "chopped dill sprinkled in"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pinch of salt added"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pepper ground in"
+   },
+   {
+    "verb": "stir",
+    "object": "e_spider",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "slotted spoon tosses pasta gently in sauce"
+   },
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove switched off"
+   }
+  ],
+  "s16": [
+   {
+    "verb": "grab",
+    "object": "e_spider",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spider",
+    "cue": "hand closes around slotted spoon"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_spider",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pasta lifted out of pan"
+   },
+   {
+    "verb": "place",
+    "object": "e_spider",
+    "target": "table",
+    "hands": "one",
+    "look_at": "table",
+    "cue": "pasta mounded onto plate on table"
+   },
+   {
+    "verb": "add",
+    "object": "i_dill",
+    "target": "e_spider",
+    "hands": "one",
+    "look_at": "e_spider",
+    "cue": "extra dill sprinkled on top"
+   }
+  ]
+ }
+}

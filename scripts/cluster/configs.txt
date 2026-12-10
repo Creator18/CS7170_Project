@@ -1,0 +1,12 @@
+main
+no_video --no-video
+no_recipe --no-recipe
+no_history --no-history
+no_motion --no-motion
+no_progress --progress-weight 0
+progress_oracle --progress-oracle
+leader_only --views leader
+helper_only --views helper
+full_frame_only --slots full
+wrist_only --slots wrist_l,wrist_r
+no_aux --aux none

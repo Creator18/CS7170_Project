@@ -4,7 +4,7 @@
 # rerun this script to rebuild. Run as a CPU job:
 #   sbatch -J cs7170-env -p short -c 4 --mem=16G -t 03:00:00 -o ~/cs7170/logs/env_%j.out ~/cs7170/tools/setup_env.sh
 set -euo pipefail
-S=/scratch/basu.ang/cs7170
+S=${CS7170_ROOT:-/scratch/$USER/cs7170}  # data root on the cluster
 export CONDA_PKGS_DIRS=$S/cache/conda_pkgs PIP_CACHE_DIR=$S/cache/pip HF_HOME=$S/hf XDG_CACHE_HOME=$S/cache
 mkdir -p $S/envs $S/cache $S/hf
 module load miniconda3/25.9.1

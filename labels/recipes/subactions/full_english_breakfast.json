@@ -1,0 +1,695 @@
+{
+ "version": "0.1.0",
+ "dish_id": "full_english_breakfast",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "fridge",
+  "stove"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_sausage",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_sausage",
+    "cue": "hand takes sausage"
+   },
+   {
+    "verb": "grab",
+    "object": "i_egg",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_egg",
+    "cue": "hand takes egg"
+   },
+   {
+    "verb": "grab",
+    "object": "i_tomato",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_tomato",
+    "cue": "hand takes tomato"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "hand takes butter"
+   },
+   {
+    "verb": "place",
+    "object": "i_butter",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "items set down on counter"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door closes"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_beans",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_beans",
+    "cue": "hand takes beans"
+   },
+   {
+    "verb": "grab",
+    "object": "i_bread",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_bread",
+    "cue": "hand takes bread"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oil",
+    "cue": "hand takes oil"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "hand takes salt"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pepper",
+    "cue": "hand takes pepper"
+   },
+   {
+    "verb": "place",
+    "object": "i_pepper",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "items set down on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closes"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan1",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan1",
+    "cue": "hand takes first frying pan"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan2",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan2",
+    "cue": "hand takes second frying pan"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "hand takes small saucepan"
+   },
+   {
+    "verb": "grab",
+    "object": "e_toaster",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_toaster",
+    "cue": "hand takes toaster"
+   },
+   {
+    "verb": "grab",
+    "object": "e_opener",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_opener",
+    "cue": "hand takes can opener"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "hand takes cutting board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand takes knife"
+   },
+   {
+    "verb": "grab",
+    "object": "e_tongs",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_tongs",
+    "cue": "hand takes tongs"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spatula",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "hand takes fish slice"
+   },
+   {
+    "verb": "grab",
+    "object": "e_plates",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_plates",
+    "cue": "hand takes plates"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closes"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "rotate",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven dial turned to low"
+   },
+   {
+    "verb": "turn on",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven light glows"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "place",
+    "object": "e_pan1",
+    "target": "stove",
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "frying pan set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched on"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_pan1",
+    "hands": "one",
+    "look_at": "e_pan1",
+    "cue": "oil runs into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_sausage",
+    "target": "e_pan1",
+    "hands": "two",
+    "look_at": "e_pan1",
+    "cue": "sausages laid into pan"
+   },
+   {
+    "verb": "flip",
+    "object": "i_sausage",
+    "target": "e_pan1",
+    "hands": "one",
+    "look_at": "e_tongs",
+    "cue": "tongs turn sausages over"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan1",
+    "cue": "sausages sizzle and brown"
+   },
+   {
+    "verb": "flip",
+    "object": "i_sausage",
+    "target": "e_pan1",
+    "hands": "one",
+    "look_at": "e_tongs",
+    "cue": "tongs roll sausages again"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "place",
+    "object": "i_tomato",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "tomato set on board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand picks up knife"
+   },
+   {
+    "verb": "cut",
+    "object": "i_tomato",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "knife halves tomato"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "i_tomato",
+    "hands": "one",
+    "look_at": "i_tomato",
+    "cue": "salt sprinkled on cut tomatoes"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "i_tomato",
+    "hands": "one",
+    "look_at": "i_tomato",
+    "cue": "pepper ground over tomatoes"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "place",
+    "object": "e_pan2",
+    "target": "stove",
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "second pan set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched on"
+   },
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_pan2",
+    "hands": "one",
+    "look_at": "e_pan2",
+    "cue": "butter dropped into pan"
+   },
+   {
+    "verb": "place",
+    "object": "i_tomato",
+    "target": "e_pan2",
+    "hands": "two",
+    "look_at": "e_pan2",
+    "cue": "tomato halves laid cut side down"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan2",
+    "cue": "tomatoes soften and brown"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "grab",
+    "object": "i_beans",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_beans",
+    "cue": "hand lifts can of beans"
+   },
+   {
+    "verb": "place",
+    "object": "i_beans",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "can set on counter"
+   },
+   {
+    "verb": "grab",
+    "object": "e_opener",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_opener",
+    "cue": "hand picks up can opener"
+   },
+   {
+    "verb": "rotate",
+    "object": "e_opener",
+    "target": "i_beans",
+    "hands": "one",
+    "look_at": "i_beans",
+    "cue": "opener handle turns around rim"
+   },
+   {
+    "verb": "open",
+    "object": "i_beans",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_beans",
+    "cue": "lid peeled back from can"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "saucepan set on burner"
+   },
+   {
+    "verb": "pour",
+    "object": "i_beans",
+    "target": "e_pot",
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "beans poured into saucepan"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched on"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "beans stirred in pot"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "beans warm and bubble"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_tongs",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_tongs",
+    "cue": "hand picks up tongs"
+   },
+   {
+    "verb": "place",
+    "object": "i_sausage",
+    "target": "e_oven",
+    "hands": "two",
+    "look_at": "e_oven",
+    "cue": "tongs lift sausages onto oven rack"
+   },
+   {
+    "verb": "place",
+    "object": "i_tomato",
+    "target": "e_oven",
+    "hands": "two",
+    "look_at": "e_oven",
+    "cue": "tomatoes slid onto oven rack"
+   },
+   {
+    "verb": "close",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door closes"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_pan2",
+    "hands": "one",
+    "look_at": "e_pan2",
+    "cue": "oil runs into pan"
+   },
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_pan2",
+    "hands": "two",
+    "look_at": "e_pan2",
+    "cue": "egg cracked over pan"
+   },
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": "e_pan2",
+    "hands": "two",
+    "look_at": "e_pan2",
+    "cue": "second egg cracked over pan"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan2",
+    "cue": "egg whites turn white"
+   },
+   {
+    "verb": "move",
+    "object": "i_egg",
+    "target": "e_pan2",
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "spatula loosens eggs from pan"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "place",
+    "object": "i_bread",
+    "target": "e_toaster",
+    "hands": "two",
+    "look_at": "e_toaster",
+    "cue": "bread slotted into toaster"
+   },
+   {
+    "verb": "press",
+    "object": "e_toaster",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_toaster",
+    "cue": "toaster lever pushed down"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_toaster",
+    "cue": "toaster glows orange"
+   },
+   {
+    "verb": "grab",
+    "object": "i_bread",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_toaster",
+    "cue": "toast lifted out of toaster"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "hand takes butter from counter"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "hand picks up knife"
+   },
+   {
+    "verb": "spread",
+    "object": "i_butter",
+    "target": "i_bread",
+    "hands": "one",
+    "look_at": "i_bread",
+    "cue": "knife spreads butter on toast"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "grab",
+    "object": "e_plates",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_plates",
+    "cue": "hand takes plate"
+   },
+   {
+    "verb": "open",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_tongs",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_tongs",
+    "cue": "hand picks up tongs"
+   },
+   {
+    "verb": "place",
+    "object": "i_sausage",
+    "target": "e_plates",
+    "hands": "two",
+    "look_at": "e_tongs",
+    "cue": "sausages lifted onto plate"
+   },
+   {
+    "verb": "place",
+    "object": "i_tomato",
+    "target": "e_plates",
+    "hands": "one",
+    "look_at": "e_tongs",
+    "cue": "tomatoes added to plate"
+   },
+   {
+    "verb": "close",
+    "object": "e_oven",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_oven",
+    "cue": "oven door closes"
+   },
+   {
+    "verb": "place",
+    "object": "i_egg",
+    "target": "e_plates",
+    "hands": "one",
+    "look_at": "e_spatula",
+    "cue": "fried eggs slid onto plate"
+   },
+   {
+    "verb": "pour",
+    "object": "i_beans",
+    "target": "e_plates",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "beans spooned onto plate"
+   },
+   {
+    "verb": "place",
+    "object": "i_bread",
+    "target": "e_plates",
+    "hands": "one",
+    "look_at": "e_plates",
+    "cue": "toast set on plate"
+   }
+  ]
+ }
+}

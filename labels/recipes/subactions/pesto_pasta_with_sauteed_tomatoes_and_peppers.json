@@ -1,0 +1,880 @@
+{
+ "version": "0.1.0",
+ "dish_id": "pesto_pasta_with_sauteed_tomatoes_and_peppers",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "fridge",
+  "sink",
+  "stove",
+  "tap",
+  "trash"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opening"
+   },
+   {
+    "verb": "grab",
+    "object": "i_basil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_basil",
+    "cue": "basil lifted from fridge shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_parm",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parm",
+    "cue": "parm lifted from fridge shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_tomato",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_tomato",
+    "cue": "tomato lifted from fridge shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pepper",
+    "cue": "pepper lifted from fridge shelf"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door closing"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opening"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pasta",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pasta",
+    "cue": "pasta lifted from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pine",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pine",
+    "cue": "pine lifted from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "garlic lifted from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_onion",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_onion",
+    "cue": "onion lifted from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oil",
+    "cue": "oil lifted from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "salt lifted from shelf"
+   },
+   {
+    "verb": "grab",
+    "object": "i_blackpepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_blackpepper",
+    "cue": "blackpepper lifted from shelf"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closing"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opening"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "pot in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_processor",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "processor in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "board in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "grater in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_colander",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_colander",
+    "cue": "colander in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_cup",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_cup",
+    "cue": "cup in hand from cupboard"
+   },
+   {
+    "verb": "grab",
+    "object": "e_bowl",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "bowl in hand from cupboard"
+   },
+   {
+    "verb": "place",
+    "object": "e_bowl",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "items set on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closing"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "large pot lifted"
+   },
+   {
+    "verb": "move",
+    "object": "e_pot",
+    "target": "tap",
+    "hands": "two",
+    "look_at": "tap",
+    "cue": "pot held under tap"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "water filling pot"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap turned off"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "salt tipped into water"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "pot set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner turned up"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pot",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "water coming to a boil"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "grab",
+    "object": "i_basil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_basil",
+    "cue": "basil picked up"
+   },
+   {
+    "verb": "move",
+    "object": "i_basil",
+    "target": "tap",
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "basil held under tap"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "water starts running"
+   },
+   {
+    "verb": "wash",
+    "object": "i_basil",
+    "target": "tap",
+    "hands": "two",
+    "look_at": "i_basil",
+    "cue": "basil rinsed under water"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap turned off"
+   },
+   {
+    "verb": "other",
+    "object": "i_basil",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_basil",
+    "cue": "leaves pulled from stems"
+   },
+   {
+    "verb": "place",
+    "object": "i_basil",
+    "target": "e_bowl",
+    "hands": "one",
+    "look_at": "e_bowl",
+    "cue": "leaves dropped in bowl"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "grab",
+    "object": "i_parm",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parm",
+    "cue": "Parmesan wedge lifted"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "grater held steady"
+   },
+   {
+    "verb": "grate",
+    "object": "i_parm",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "e_grater",
+    "cue": "cheese shreds falling"
+   },
+   {
+    "verb": "grate",
+    "object": "i_parm",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "e_grater",
+    "cue": "pile of Parmesan growing"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "add",
+    "object": "i_basil",
+    "target": "e_processor",
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "basil dropped into processor"
+   },
+   {
+    "verb": "add",
+    "object": "i_pine",
+    "target": "e_processor",
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "pine nuts poured in"
+   },
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_processor",
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "garlic clove dropped in"
+   },
+   {
+    "verb": "add",
+    "object": "i_parm",
+    "target": "e_processor",
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "Parmesan added"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_processor",
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "salt pinched in"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_processor",
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "oil poured over"
+   },
+   {
+    "verb": "close",
+    "object": "e_processor",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "processor lid locked"
+   },
+   {
+    "verb": "turn on",
+    "object": "e_processor",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "blades whirring green paste"
+   },
+   {
+    "verb": "turn off",
+    "object": "e_processor",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_processor",
+    "cue": "processor switched off"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "grab",
+    "object": "i_tomato",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_tomato",
+    "cue": "tomato picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_tomato",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "tomato set on board"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife handle gripped"
+   },
+   {
+    "verb": "cut",
+    "object": "i_tomato",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "knife slicing tomato"
+   },
+   {
+    "verb": "cut",
+    "object": "i_tomato",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "tomato halves falling away from blade"
+   },
+   {
+    "verb": "move",
+    "object": "i_tomato",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "tomato halves scraped aside"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "grab",
+    "object": "i_pepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pepper",
+    "cue": "bell pepper picked up"
+   },
+   {
+    "verb": "cut",
+    "object": "i_pepper",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "knife halving pepper"
+   },
+   {
+    "verb": "move",
+    "object": "i_pepper",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "seeds shaken out"
+   },
+   {
+    "verb": "dispose",
+    "object": "i_pepper",
+    "target": "trash",
+    "hands": "one",
+    "look_at": "trash",
+    "cue": "seeds dropped in bin"
+   },
+   {
+    "verb": "cut",
+    "object": "i_pepper",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "knife slicing pepper strips"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "grab",
+    "object": "i_onion",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_onion",
+    "cue": "onion picked up"
+   },
+   {
+    "verb": "peel",
+    "object": "i_onion",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "onion skin pulled off"
+   },
+   {
+    "verb": "cut",
+    "object": "i_onion",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "knife slicing onion"
+   },
+   {
+    "verb": "grab",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "garlic clove picked up"
+   },
+   {
+    "verb": "cut",
+    "object": "i_garlic",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "knife slicing garlic"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "grab",
+    "object": "i_pasta",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pasta",
+    "cue": "pasta packet lifted"
+   },
+   {
+    "verb": "add",
+    "object": "i_pasta",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "pasta tipped into boiling water"
+   },
+   {
+    "verb": "stir",
+    "object": "i_pasta",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "spoon pushing pasta under"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pot",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "pasta bubbling in pot"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "cookware set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner dial turned"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oil",
+    "cue": "oil bottle lifted"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "oil pooling in pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_onion",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "onion slices into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pepper strips added"
+   },
+   {
+    "verb": "stir",
+    "object": "i_onion",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "spoon tossing vegetables"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "edges lightly charring"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "garlic added to pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_tomato",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "tomato halves added"
+   },
+   {
+    "verb": "wait",
+    "object": "e_pan",
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "tomatoes blistering in pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "salt pinched over"
+   },
+   {
+    "verb": "add",
+    "object": "i_blackpepper",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pepper ground over"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner turned off"
+   },
+   {
+    "verb": "move",
+    "object": "e_colander",
+    "target": "sink",
+    "hands": "one",
+    "look_at": "sink",
+    "cue": "colander set in sink"
+   },
+   {
+    "verb": "grab",
+    "object": "e_cup",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_cup",
+    "cue": "mug picked up"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_cup",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "mug filled with pasta water"
+   },
+   {
+    "verb": "place",
+    "object": "e_cup",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "mug set aside"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "heavy pot lifted"
+   },
+   {
+    "verb": "pour",
+    "object": "e_pot",
+    "target": "e_colander",
+    "hands": "two",
+    "look_at": "e_colander",
+    "cue": "pasta and steam tipping out"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "empty pot set down"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "move",
+    "object": "i_pasta",
+    "target": "e_pot",
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "drained pasta tipped back into pot"
+   },
+   {
+    "verb": "pour",
+    "object": "e_processor",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "pesto scraped over pasta"
+   },
+   {
+    "verb": "pour",
+    "object": "e_cup",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "splash of pasta water poured in"
+   },
+   {
+    "verb": "mix",
+    "object": "i_pasta",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "pasta tossed in pesto"
+   }
+  ],
+  "s16": [
+   {
+    "verb": "place",
+    "object": "i_pasta",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "pasta twirled onto plate"
+   },
+   {
+    "verb": "scoop",
+    "object": "i_tomato",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "tomatoes and peppers spooned"
+   },
+   {
+    "verb": "place",
+    "object": "i_tomato",
+    "target": "i_pasta",
+    "hands": "one",
+    "look_at": "i_pasta",
+    "cue": "vegetables set on pasta"
+   },
+   {
+    "verb": "grate",
+    "object": "i_parm",
+    "target": "e_grater",
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "extra Parmesan grated on top"
+   }
+  ]
+ }
+}

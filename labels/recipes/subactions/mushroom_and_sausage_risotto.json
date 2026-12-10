@@ -1,0 +1,890 @@
+{
+ "version": "0.1.0",
+ "dish_id": "mushroom_and_sausage_risotto",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "drawer",
+  "fridge",
+  "plate rack",
+  "stove",
+  "table"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_sausage",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_sausage",
+    "cue": "hand takes Italian sausages"
+   },
+   {
+    "verb": "grab",
+    "object": "i_mush",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_mush",
+    "cue": "hand takes mushrooms"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "hand takes butter"
+   },
+   {
+    "verb": "grab",
+    "object": "i_parm",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parm",
+    "cue": "hand takes Parmesan"
+   },
+   {
+    "verb": "grab",
+    "object": "i_thyme",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_thyme",
+    "cue": "hand takes thyme"
+   },
+   {
+    "verb": "grab",
+    "object": "i_parsley",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parsley",
+    "cue": "hand takes parsley"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door swings shut"
+   },
+   {
+    "verb": "place",
+    "object": "i_sausage",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of fridge items set on counter"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_rice",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_rice",
+    "cue": "hand takes bag of arborio rice"
+   },
+   {
+    "verb": "grab",
+    "object": "i_onion",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_onion",
+    "cue": "hand takes onion"
+   },
+   {
+    "verb": "grab",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_garlic",
+    "cue": "hand takes garlic"
+   },
+   {
+    "verb": "grab",
+    "object": "i_wine",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_wine",
+    "cue": "hand takes bottle of white wine"
+   },
+   {
+    "verb": "grab",
+    "object": "i_stock",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_stock",
+    "cue": "hand takes carton of chicken stock"
+   },
+   {
+    "verb": "grab",
+    "object": "i_oil",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_oil",
+    "cue": "hand takes olive oil"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "hand takes salt"
+   },
+   {
+    "verb": "grab",
+    "object": "i_pepper",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_pepper",
+    "cue": "hand takes black pepper"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door swings shut"
+   },
+   {
+    "verb": "place",
+    "object": "i_rice",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "armful of pantry items set on counter"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "wide heavy pan taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "saucepan for stock taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "cutting board taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_plate",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_plate",
+    "cue": "plate taken out"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard closes"
+   },
+   {
+    "verb": "open",
+    "object": "drawer",
+    "target": null,
+    "hands": "one",
+    "look_at": "drawer",
+    "cue": "drawer opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_ladle",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_ladle",
+    "cue": "ladle taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spoon",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "wooden spoon taken out"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "grater taken out"
+   },
+   {
+    "verb": "close",
+    "object": "drawer",
+    "target": null,
+    "hands": "one",
+    "look_at": "drawer",
+    "cue": "drawer closes"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "saucepan for stock set on the burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner switched on"
+   },
+   {
+    "verb": "pour",
+    "object": "i_stock",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "chicken stock poured into saucepan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "wooden spoon stirs stock"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "stock comes to a gentle simmer"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_sausage",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "sausage set on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_sausage",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_sausage",
+    "cue": "casing slit lengthwise"
+   },
+   {
+    "verb": "peel",
+    "object": "i_sausage",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_sausage",
+    "cue": "casing peeled away"
+   },
+   {
+    "verb": "cut",
+    "object": "i_sausage",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_sausage",
+    "cue": "meat broken into chunks"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_mush",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "mushrooms set on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_mush",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_mush",
+    "cue": "knife slices mushrooms"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_onion",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "onion set on board"
+   },
+   {
+    "verb": "peel",
+    "object": "i_onion",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_onion",
+    "cue": "onion skin pulled off"
+   },
+   {
+    "verb": "cut",
+    "object": "i_onion",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_onion",
+    "cue": "knife dices onion fine"
+   },
+   {
+    "verb": "place",
+    "object": "i_garlic",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "garlic set on board"
+   },
+   {
+    "verb": "peel",
+    "object": "i_garlic",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "garlic skin peeled off"
+   },
+   {
+    "verb": "cut",
+    "object": "i_garlic",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_garlic",
+    "cue": "knife minces garlic"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "grater picked up"
+   },
+   {
+    "verb": "grab",
+    "object": "i_parm",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parm",
+    "cue": "Parmesan held over grater"
+   },
+   {
+    "verb": "grate",
+    "object": "i_parm",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "i_parm",
+    "cue": "Parmesan rubbed on grater"
+   },
+   {
+    "verb": "grab",
+    "object": "e_knife",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_knife",
+    "cue": "knife picked up"
+   },
+   {
+    "verb": "place",
+    "object": "i_parsley",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "parsley set on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_parsley",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "i_parsley",
+    "cue": "knife chops parsley"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "wide heavy pan set on the burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner switched on"
+   },
+   {
+    "verb": "pour",
+    "object": "i_oil",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "olive oil runs into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_sausage",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "sausage chunks dropped into pan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "wooden spoon turns sausage in pan"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "sausage browns"
+   },
+   {
+    "verb": "move",
+    "object": "i_sausage",
+    "target": "e_plate",
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "browned sausage spooned onto plate"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "add",
+    "object": "i_mush",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "sliced mushrooms dropped into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_thyme",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "thyme leaves added"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "wooden spoon turns mushrooms in pan"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "mushrooms turn golden"
+   },
+   {
+    "verb": "move",
+    "object": "i_mush",
+    "target": "e_plate",
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "mushrooms spooned onto plate"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "butter goes into wide heavy pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_onion",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "onion goes into wide heavy pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_garlic",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "garlic goes into wide heavy pan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_spoon",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "wooden spoon stirs contents of wide heavy pan"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "contents sizzle or simmer"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "add",
+    "object": "i_rice",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "arborio rice tipped into pan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "rice stirred in the butter and onion"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "rice grains turn translucent"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "pour",
+    "object": "i_wine",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "white wine poured into pan"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "wooden spoon stirs rice"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "wine bubbles and is absorbed"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "scoop",
+    "object": "e_ladle",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "ladle filled with hot stock"
+   },
+   {
+    "verb": "pour",
+    "object": "e_ladle",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "stock poured into rice"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "rice stirred as stock soaks in"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "rice absorbs the stock"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_ladle",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "ladle refilled"
+   },
+   {
+    "verb": "pour",
+    "object": "e_ladle",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "next ladle poured in"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "rice stirred creamy"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "risotto thickens"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "add",
+    "object": "i_sausage",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "Italian sausages goes into wide heavy pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_mush",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "mushrooms goes into wide heavy pan"
+   },
+   {
+    "verb": "mix",
+    "object": "e_spoon",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "wooden spoon blends contents"
+   }
+  ],
+  "s16": [
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "burner switched off"
+   },
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "butter goes into wide heavy pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_parm",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "Parmesan goes into wide heavy pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "salt goes into wide heavy pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_pepper",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "black pepper goes into wide heavy pan"
+   },
+   {
+    "verb": "mix",
+    "object": "e_spoon",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "wooden spoon blends contents"
+   }
+  ],
+  "s17": [
+   {
+    "verb": "grab",
+    "object": "plate rack",
+    "target": null,
+    "hands": "one",
+    "look_at": "plate rack",
+    "cue": "plate lifted from rack"
+   },
+   {
+    "verb": "place",
+    "object": "plate rack",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "plate set on counter"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "risotto rests for a minute"
+   },
+   {
+    "verb": "grab",
+    "object": "e_spoon",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_spoon",
+    "cue": "wooden spoon picked up"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_spoon",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "risotto spooned onto plate"
+   },
+   {
+    "verb": "add",
+    "object": "i_parsley",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "chopped parsley sprinkled on risotto"
+   },
+   {
+    "verb": "move",
+    "object": "plate rack",
+    "target": "table",
+    "hands": "two",
+    "look_at": "table",
+    "cue": "plate carried to the table"
+   }
+  ]
+ }
+}

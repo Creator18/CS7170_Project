@@ -1,0 +1,742 @@
+{
+ "version": "0.1.0",
+ "dish_id": "potato_gnocchi",
+ "source": "generic sub-action script written by claude-sonnet-5-5 from the recipe graph only; not taken from any recording; reviewed by hand by claude-sonnet-5-5",
+ "fixtures": [
+  "counter",
+  "cupboard",
+  "fridge",
+  "sink",
+  "stove",
+  "table",
+  "tap"
+ ],
+ "steps": {
+  "s1": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_potato",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_potato",
+    "cue": "hand takes potato"
+   },
+   {
+    "verb": "grab",
+    "object": "i_flour",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_flour",
+    "cue": "hand takes flour"
+   },
+   {
+    "verb": "grab",
+    "object": "i_salt",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_salt",
+    "cue": "hand takes salt"
+   },
+   {
+    "verb": "grab",
+    "object": "i_nutmeg",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_nutmeg",
+    "cue": "hand takes nutmeg"
+   },
+   {
+    "verb": "place",
+    "object": "i_nutmeg",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "items set down on counter"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closes"
+   }
+  ],
+  "s2": [
+   {
+    "verb": "open",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "i_egg",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_egg",
+    "cue": "hand takes egg"
+   },
+   {
+    "verb": "grab",
+    "object": "i_butter",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_butter",
+    "cue": "hand takes butter"
+   },
+   {
+    "verb": "grab",
+    "object": "i_sage",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_sage",
+    "cue": "hand takes sage"
+   },
+   {
+    "verb": "grab",
+    "object": "i_parm",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parm",
+    "cue": "hand takes parm"
+   },
+   {
+    "verb": "place",
+    "object": "i_parm",
+    "target": "counter",
+    "hands": "two",
+    "look_at": "counter",
+    "cue": "items set down on counter"
+   },
+   {
+    "verb": "close",
+    "object": "fridge",
+    "target": null,
+    "hands": "one",
+    "look_at": "fridge",
+    "cue": "fridge door closes"
+   }
+  ],
+  "s3": [
+   {
+    "verb": "open",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door opens"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "hand takes large pot"
+   },
+   {
+    "verb": "grab",
+    "object": "e_ricer",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_ricer",
+    "cue": "hand takes potato ricer"
+   },
+   {
+    "verb": "grab",
+    "object": "e_board",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "hand takes board for the work surface"
+   },
+   {
+    "verb": "grab",
+    "object": "e_scraper",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_scraper",
+    "cue": "hand takes bench scraper"
+   },
+   {
+    "verb": "grab",
+    "object": "e_fork",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_fork",
+    "cue": "hand takes fork"
+   },
+   {
+    "verb": "grab",
+    "object": "e_tray",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_tray",
+    "cue": "hand takes tray"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "hand takes frying pan"
+   },
+   {
+    "verb": "grab",
+    "object": "e_slotted",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_slotted",
+    "cue": "hand takes slotted spoon"
+   },
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "hand takes grater"
+   },
+   {
+    "verb": "grab",
+    "object": "e_peeler",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_peeler",
+    "cue": "hand takes peeler"
+   },
+   {
+    "verb": "close",
+    "object": "cupboard",
+    "target": null,
+    "hands": "one",
+    "look_at": "cupboard",
+    "cue": "cupboard door closes"
+   }
+  ],
+  "s4": [
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "tap",
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "pot moved to tap"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap water fills pot"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap water stops"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "full pot set on burner"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "salt sprinkled into water"
+   },
+   {
+    "verb": "add",
+    "object": "i_potato",
+    "target": "e_pot",
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "whole potatoes lowered into pot"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched on"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "potatoes simmer in water"
+   }
+  ],
+  "s5": [
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched off"
+   },
+   {
+    "verb": "grab",
+    "object": "e_pot",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "hand lifts hot pot"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "sink",
+    "hands": "two",
+    "look_at": "sink",
+    "cue": "pot of potatoes set in sink"
+   },
+   {
+    "verb": "rotate",
+    "object": "e_pot",
+    "target": "sink",
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "pot tilted to drain the water"
+   },
+   {
+    "verb": "grab",
+    "object": "i_potato",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_potato",
+    "cue": "hot potato lifted from pot"
+   },
+   {
+    "verb": "peel",
+    "object": "i_potato",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_potato",
+    "cue": "skin pulled off hot potato"
+   },
+   {
+    "verb": "place",
+    "object": "i_potato",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "peeled potato set on board"
+   }
+  ],
+  "s6": [
+   {
+    "verb": "place",
+    "object": "i_potato",
+    "target": "e_ricer",
+    "hands": "one",
+    "look_at": "e_ricer",
+    "cue": "potato dropped into ricer"
+   },
+   {
+    "verb": "press",
+    "object": "e_ricer",
+    "target": null,
+    "hands": "two",
+    "look_at": "e_ricer",
+    "cue": "ricer handles squeezed together"
+   },
+   {
+    "verb": "move",
+    "object": "i_potato",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "potato strands fall onto surface"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "i_potato",
+    "cue": "steam rises from potato"
+   }
+  ],
+  "s7": [
+   {
+    "verb": "crack",
+    "object": "i_egg",
+    "target": null,
+    "hands": "two",
+    "look_at": "i_egg",
+    "cue": "egg cracked and yolk separated"
+   },
+   {
+    "verb": "add",
+    "object": "i_egg",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "yolk dropped onto potato"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "salt sprinkled over potato"
+   },
+   {
+    "verb": "add",
+    "object": "i_nutmeg",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "nutmeg sprinkled over potato"
+   },
+   {
+    "verb": "add",
+    "object": "i_flour",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "flour sprinkled over potato"
+   },
+   {
+    "verb": "mix",
+    "object": "i_potato",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_scraper",
+    "cue": "scraper folds dough together"
+   },
+   {
+    "verb": "press",
+    "object": "i_potato",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "hands press dough into ball"
+   }
+  ],
+  "s8": [
+   {
+    "verb": "add",
+    "object": "i_flour",
+    "target": "e_board",
+    "hands": "one",
+    "look_at": "e_board",
+    "cue": "flour dusted on board"
+   },
+   {
+    "verb": "cut",
+    "object": "i_potato",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_scraper",
+    "cue": "scraper cuts dough into portions"
+   },
+   {
+    "verb": "roll",
+    "object": "i_potato",
+    "target": "e_board",
+    "hands": "two",
+    "look_at": "e_board",
+    "cue": "palms roll dough into rope"
+   },
+   {
+    "verb": "cut",
+    "object": "i_potato",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_scraper",
+    "cue": "scraper slices rope into pieces"
+   }
+  ],
+  "s9": [
+   {
+    "verb": "place",
+    "object": "e_tray",
+    "target": "counter",
+    "hands": "one",
+    "look_at": "counter",
+    "cue": "tray set on counter"
+   },
+   {
+    "verb": "add",
+    "object": "i_flour",
+    "target": "e_tray",
+    "hands": "one",
+    "look_at": "e_tray",
+    "cue": "flour dusted on tray"
+   },
+   {
+    "verb": "grab",
+    "object": "e_fork",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_fork",
+    "cue": "hand picks up fork"
+   },
+   {
+    "verb": "roll",
+    "object": "i_potato",
+    "target": "e_fork",
+    "hands": "one",
+    "look_at": "e_fork",
+    "cue": "thumb rolls piece over fork tines"
+   },
+   {
+    "verb": "place",
+    "object": "i_potato",
+    "target": "e_tray",
+    "hands": "one",
+    "look_at": "e_tray",
+    "cue": "ridged piece set on tray"
+   }
+  ],
+  "s10": [
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "tap",
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "second pot moved to tap"
+   },
+   {
+    "verb": "turn on",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap water fills pot"
+   },
+   {
+    "verb": "turn off",
+    "object": "tap",
+    "target": null,
+    "hands": "one",
+    "look_at": "tap",
+    "cue": "tap water stops"
+   },
+   {
+    "verb": "place",
+    "object": "e_pot",
+    "target": "stove",
+    "hands": "two",
+    "look_at": "stove",
+    "cue": "full pot set on burner"
+   },
+   {
+    "verb": "add",
+    "object": "i_salt",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_pot",
+    "cue": "salt sprinkled into water"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched on"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "water heats to a boil"
+   }
+  ],
+  "s11": [
+   {
+    "verb": "grab",
+    "object": "e_grater",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_grater",
+    "cue": "hand picks up grater"
+   },
+   {
+    "verb": "grate",
+    "object": "i_parm",
+    "target": "e_grater",
+    "hands": "two",
+    "look_at": "e_grater",
+    "cue": "Parmesan rubbed down grater"
+   },
+   {
+    "verb": "move",
+    "object": "i_parm",
+    "target": null,
+    "hands": "one",
+    "look_at": "i_parm",
+    "cue": "grated cheese gathered up"
+   }
+  ],
+  "s12": [
+   {
+    "verb": "place",
+    "object": "e_pan",
+    "target": "stove",
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "frying pan set on burner"
+   },
+   {
+    "verb": "turn on",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched on"
+   },
+   {
+    "verb": "add",
+    "object": "i_butter",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "butter dropped into pan"
+   },
+   {
+    "verb": "add",
+    "object": "i_sage",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "sage leaves dropped into butter"
+   },
+   {
+    "verb": "stir",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "butter swirled in pan"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pan",
+    "cue": "butter turns golden and foams"
+   }
+  ],
+  "s13": [
+   {
+    "verb": "add",
+    "object": "i_potato",
+    "target": "e_pot",
+    "hands": "two",
+    "look_at": "e_pot",
+    "cue": "gnocchi dropped into boiling water"
+   },
+   {
+    "verb": "wait",
+    "object": null,
+    "target": null,
+    "hands": "none",
+    "look_at": "e_pot",
+    "cue": "gnocchi sink then rise"
+   },
+   {
+    "verb": "scoop",
+    "object": "e_slotted",
+    "target": "e_pot",
+    "hands": "one",
+    "look_at": "e_slotted",
+    "cue": "slotted spoon lifts floating gnocchi"
+   },
+   {
+    "verb": "move",
+    "object": "i_potato",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_slotted",
+    "cue": "gnocchi carried to pan"
+   }
+  ],
+  "s14": [
+   {
+    "verb": "add",
+    "object": "i_potato",
+    "target": "e_pan",
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "gnocchi lowered into butter"
+   },
+   {
+    "verb": "mix",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "pan swirled to coat gnocchi"
+   },
+   {
+    "verb": "turn off",
+    "object": "stove",
+    "target": null,
+    "hands": "one",
+    "look_at": "stove",
+    "cue": "stove burner switched off"
+   }
+  ],
+  "s15": [
+   {
+    "verb": "grab",
+    "object": "e_pan",
+    "target": null,
+    "hands": "one",
+    "look_at": "e_pan",
+    "cue": "hand lifts pan"
+   },
+   {
+    "verb": "place",
+    "object": "i_potato",
+    "target": "table",
+    "hands": "two",
+    "look_at": "e_pan",
+    "cue": "gnocchi served onto plate"
+   },
+   {
+    "verb": "add",
+    "object": "i_parm",
+    "target": "table",
+    "hands": "one",
+    "look_at": "table",
+    "cue": "Parmesan sprinkled on gnocchi"
+   }
+  ]
+ }
+}
