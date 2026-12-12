@@ -10,12 +10,13 @@ the whole sequence on one split.
 - Changed rule, per question: an item is **same** if its answer equals the answer of the session's previous
   instruction for that field (`previous` in items.jsonl), otherwise **changed**. The first instruction of a
   session has no previous one and counts as changed. For step this compares `step_id`.
-- Step items per group, counted from items.jsonl with this rule:
+- Step items per group, counted from items.jsonl (labels only) with this rule. k is the number of sessions
+  with at least one item in the group.
 
-  | split | sessions | same | changed | of which first in session |
-  |---|---|---|---|---|
-  | dev | 6 | 39 | 50 | 5 |
-  | test | 11 | 56 | 79 | 11 |
+  | split | sessions | same: items (k) | changed: items (k) | changed items per session | first in session |
+  |---|---|---|---|---|---|
+  | dev | 6 | 39 (6) | 50 (6) | 5 to 12 | 5 |
+  | test | 11 | 56 (9) | 79 (**11**) | 2 to 13 | 11 |
 
 - Seed combining: each trained config has seeds 0, 1 and 2. If, for every seed and question, argmax of the
   stored logits reproduces the stored pred (first index wins ties) and the answers agree across seeds, the
@@ -24,53 +25,77 @@ the whole sequence on one split.
 
 ## Statistics
 
-- Accuracy is pooled over items in the group.
-- **Session-level paired bootstrap.** Resample the split's sessions with replacement, keeping each session's
-  items together (sessions with at least one item in the group). 10,000 resamples, numpy
-  `default_rng(7170)`, restarted for each comparison. In each resample, difference = accuracy of A minus
-  accuracy of B over the pooled items. p = 2 x the smaller of the shares of resampled differences <= 0 and
-  >= 0, capped at 1. The 95% interval is the 2.5th and 97.5th percentiles.
+- **p-values: exact session-level sign-flip test.** For each session s with items in the group,
+  d_s = sum over its items of (A correct minus B correct), that is, the session's item-weighted difference in
+  accuracy. Statistic T = sum of d_s. Under the null each session's sign is exchangeable, so the two-sided
+  p = share of all 2^k sign assignments with |sum of +/- d_s| >= |T|, computed exactly. Sessions with no
+  items in the group drop out and do not count in k. With k sessions the smallest possible p is 2 / 2^k
+  (test primary, k = 11: 0.001).
 - **McNemar**, exact two-sided (`scripts/paired_tests.py`), reported alongside with n and the discordant
-  counts. The decision uses the bootstrap p.
+  counts. It treats items as independent, so it is not the decision test.
+- **Bootstrap: intervals only.** Resample the group's sessions with replacement, keeping each session's
+  items together; 10,000 resamples, numpy `default_rng(7170)`, restarted for each comparison; difference =
+  accuracy of A minus accuracy of B over the pooled items; 95% interval = 2.5th and 97.5th percentiles. With
+  this few sessions the intervals are likely too narrow, and they are reported as descriptive.
 
 ## 1. Primary
 
 - **no_recipe vs novideo_norecipe** (no_video with `--no-recipe`), step accuracy on **changed** steps,
   seed-combined, given-recipe mode.
-- Two-sided, uncorrected, alpha 0.05, p from the session-level paired bootstrap; McNemar reported alongside.
-- Test n: 79 items, 11 sessions.
+- Two-sided, uncorrected, alpha 0.05, p from the exact session-level sign-flip test; McNemar alongside;
+  bootstrap interval for the difference.
+- Test: k = 11 sessions, 79 items.
+- **Fallback rule.** If k for the test primary were below 6, the smallest attainable p (2 / 2^k) would be
+  0.0625 or more, so the primary would instead be the dish-grouped cross-validation comparison below (same
+  configs, same question and group, same sign-flip statistic over the held-out sessions of all 31 pool
+  sessions), and the test comparison would be exploratory. With k = 11 this rule does not apply; it is kept
+  so the choice is fixed in advance.
 
 ## 2. Secondary (only if the primary passes)
 
-Tested only if the primary has p < 0.05. Holm step-down at 0.05 within this family of six:
+Tested only if the primary has p < 0.05. Holm step-down at 0.05 within this family of five, each with the
+sign-flip p and McNemar alongside:
 
 1. main vs no_video, step, same steps
 2. main vs no_video, step, changed steps
 3. main vs zero-shot Qwen3-VL with video, step, same steps
 4. main vs zero-shot Qwen3-VL with video, step, changed steps
 5. no_recipe vs novideo_norecipe, step, same steps
-6. main in inferred-recipe mode: dish top-1 vs the zero-shot dish prior (all items in the split)
 
-Each uses the bootstrap p and reports McNemar alongside. Main, no_video and the two no-recipe configs are
-seed-combined; the zero-shot run has one pass.
+Main, no_video and the two no-recipe configs are seed-combined; the zero-shot run has one pass.
 
-Main in inferred-recipe mode: step accuracy is reported (same, changed, all), not tested.
+Also secondary, reported outside Holm with no test: step accuracy of main in inferred-recipe mode, on same,
+changed and all step items.
 
-If the primary fails, all six are exploratory: effect sizes, bootstrap intervals and raw p, no claims.
+If the primary fails, all of these are exploratory: effect sizes, bootstrap intervals and raw p, no claims.
 
-Open item for hypothesis 6: `pred_*.jsonl` holds the model's dish pick per item but not the prior's. The
-prior (cosine of the mean image embedding with each dish name) does not depend on the seed, so its per-item
-pick has to be exported once before test is scored; until then the script reports only the summary dish
-rates and leaves hypothesis 6 untested, and Holm runs over the five that remain, flagged as incomplete.
+## 3. Cross-validation (supporting)
 
-## 3. Exploratory
+Five folds grouped by dish over the 31 pool sessions (the 25 reliable train sessions and the 6 dev sessions;
+30 dishes). The 11 unreliable-speaker sessions with items (`NOT_TESTABLE` in `scripts/make_split.py`) are always
+in training. Each fold holds out about a fifth of the dishes, takes a small dev set of 3 other dishes for
+epoch selection, and trains on the rest. Test sessions are never used. Configs: no_recipe, novideo_norecipe,
+main and no_video, 3 seeds each, seed-combined within each fold.
 
-Everything else: action, object and all three; the other grid configs; the lead-time and settings sweeps; the
-cue-type split; inferred-recipe step accuracy. Reported as effect sizes, bootstrap intervals and raw p, with
-no claims.
+Reported twice, with the same statistics as above (sign-flip p over sessions, McNemar, bootstrap interval):
 
-Once the two-person audit of the labels is done: rerun the primary and secondary comparisons on the items
-where both auditors agree the speaker is right, as an exploratory check.
+- on all 31 pool sessions;
+- without the 6 original dev sessions (25 sessions), because the primary hypothesis was found on dev.
+
+Unless the fallback rule applies, CV is supporting evidence, not a test of the primary.
+
+## 4. Exploratory
+
+Everything else, reported as effect sizes, bootstrap intervals and raw p, with no claims:
+
+- action, object and all three; the other grid configs; the lead-time and settings sweeps; the cue-type split.
+- **Dish vs prior**, per session: main in inferred-recipe mode (dish top-1, seed-combined) against the
+  zero-shot dish prior, as counts correct per session in a per-session table, with the number of sessions
+  where the model is above, below and tied with the prior; and top-1 of both by elapsed time (0 to 5, 5 to 15,
+  15 or more minutes) as a description. The prior's per-item pick is recomputed from the cached features as
+  `train_intent.py` computes it; on dev this reproduces its 50.0%.
+- Once the two-person audit of the labels is done: the primary and secondary comparisons on the items where
+  both auditors agree the speaker is right.
 
 ## Dev rehearsal
 

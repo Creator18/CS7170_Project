@@ -5,13 +5,17 @@ Inputs:
   --run NAME=DIR, for main, no_video, no_recipe and novideo_norecipe: a train_intent.py config folder with
               seed<k>/pred_<split>.jsonl (and pred_<split>_inferred.jsonl for main).
   --zeroshot  predictions.jsonl of the zero-shot Qwen3-VL video run (scripts/blind_llm.py).
-  --dish-prior  optional JSONL {"item_id", "dish_prior_pred"}: the zero-shot prior's dish pick per item. Without
-              it the dish hypothesis is reported from summary.json only and left untested.
+  --dish-prior  optional JSONL {"item_id", "dish_prior_pred"}: the zero-shot prior's dish pick per item, for
+              the exploratory per-session dish table. Without it only summary.json dish rates are shown.
 
 Only files for the chosen split are opened; zero-shot records of other splits are dropped on reading.
-Scoring test needs --split test and --confirm-test. Seeds are combined as in docs/test_plan.md. The bootstrap
-resamples sessions with replacement (numpy default_rng(seed), restarted per comparison). Prints counts and
-numbers only, and writes the same text to --out.
+Scoring test needs --split test and --confirm-test. Seeds are combined as in docs/test_plan.md.
+p-values: exact session-level sign-flip test. Per session, d = summed paired difference (A right minus B right)
+over the items in the group, which is the item-weighted difference; statistic = sum of d; two-sided p = share of
+all 2^k sign assignments with |total| >= |observed|, computed exactly by counting integer totals. Sessions with
+no items in the group drop out. Exact McNemar is reported alongside. The session bootstrap (numpy
+default_rng(seed), restarted per comparison) gives 95% intervals only. Prints counts and numbers only, and
+writes the same text to --out.
 
     python -I scripts/test_plan_analysis.py --items $CS7170_ROOT/runs/mc_v2/items.jsonl \\
         --run main=RUNS/train/main --run no_video=RUNS/train/no_video --run no_recipe=RUNS/train/no_recipe \\
@@ -32,6 +36,7 @@ from paired_tests import mcnemar_exact  # noqa: E402
 FIELDS = ("step", "action", "object")
 KEY = {"step": "step_id", "action": "action", "object": "object"}
 NEED = ("main", "no_video", "no_recipe", "novideo_norecipe")
+MIN_K = 6  # fewer sessions than this: the CV comparison is the primary (docs/test_plan.md)
 
 
 def read_jsonl(path, keep=None):
@@ -117,7 +122,7 @@ def right(rec, f):
 
 
 def bootstrap(pairs, sessions, n_boot, seed):
-    """pairs: list of (a_right, b_right); sessions: session id per pair. Returns diff, CI, p."""
+    """pairs: list of (a_right, b_right); sessions: session id per pair. Returns diff, 95% CI, k."""
     sess = sorted(set(sessions))
     idx = {s: k for k, s in enumerate(sess)}
     na, nb, nn = np.zeros(len(sess)), np.zeros(len(sess)), np.zeros(len(sess))
@@ -129,8 +134,26 @@ def bootstrap(pairs, sessions, n_boot, seed):
     draw = rng.integers(0, len(sess), size=(n_boot, len(sess)))
     tot = nn[draw].sum(1)
     d = (na[draw].sum(1) - nb[draw].sum(1)) / tot
-    p = min(1.0, 2 * min(float(np.mean(d <= 0)), float(np.mean(d >= 0))))
-    return float(na.sum() - nb.sum()) / nn.sum(), np.percentile(d, [2.5, 97.5]), p, len(sess)
+    return float(na.sum() - nb.sum()) / nn.sum(), np.percentile(d, [2.5, 97.5]), len(sess)
+
+
+def sign_flip(pairs, sessions):
+    """Exact session-level sign-flip test. Per session, d = summed paired difference (A right minus B right).
+    Two-sided p = share of the 2^k sign assignments with |sum| >= |observed sum|. The d are integers, so the
+    exact distribution of the sum is counted over totals (same result as enumerating, for any k)."""
+    d = Counter()
+    for (a, b), s in zip(pairs, sessions):
+        d[s] += int(a) - int(b)
+    v = list(d.values())
+    dist = {0: 1}
+    for x in v:
+        nxt = Counter()
+        for t, c in dist.items():
+            nxt[t + x] += c
+            nxt[t - x] += c
+        dist = nxt
+    obs = abs(sum(v))
+    return sum(c for t, c in dist.items() if abs(t) >= obs) / 2 ** len(v)
 
 
 def compare(name, A, B, items, f, grp, a):
@@ -147,20 +170,21 @@ def compare(name, A, B, items, f, grp, a):
         sess.append(it["recording_id"])
     if not pairs:
         return None
-    diff, ci, p, ns = bootstrap(pairs, sess, a.boot, a.boot_seed)
+    diff, ci, ns = bootstrap(pairs, sess, a.boot, a.boot_seed)
     b_only = sum(1 for x, y in pairs if y and not x)
     a_only = sum(1 for x, y in pairs if x and not y)
     n = len(pairs)
     return {"name": name, "q": f, "grp": grp, "n": n, "sessions": ns,
             "acc_a": 100 * sum(x for x, _ in pairs) / n, "acc_b": 100 * sum(y for _, y in pairs) / n,
-            "diff": 100 * diff, "ci": (100 * ci[0], 100 * ci[1]), "p": p,
-            "a_only": a_only, "b_only": b_only, "p_mc": mcnemar_exact(b_only, a_only)}
+            "diff": 100 * diff, "ci": (100 * ci[0], 100 * ci[1]),
+            "a_only": a_only, "b_only": b_only, "p_mc": mcnemar_exact(b_only, a_only),
+            "p": sign_flip(pairs, sess)}
 
 
 def fmt(r):
     return (f"{r['name']:<36} {r['q']:<9} {r['grp']:<7} n {r['n']:>3} ({r['sessions']:>2} sess)  "
             f"{r['acc_a']:5.1f} vs {r['acc_b']:5.1f}  diff {r['diff']:+5.1f} [{r['ci'][0]:+5.1f}, {r['ci'][1]:+5.1f}]  "
-            f"boot p {r['p']:.3f}  McNemar {r['a_only']}:{r['b_only']} p {r['p_mc']:.3f}")
+            f"sign-flip p {r['p']:.4f}  McNemar {r['a_only']}:{r['b_only']} p {r['p_mc']:.3f}")
 
 
 def holm(ps, alpha):
@@ -188,6 +212,7 @@ def main():
     ap.add_argument("--boot", type=int, default=10000)
     ap.add_argument("--boot-seed", type=int, default=7170)
     ap.add_argument("--alpha", type=float, default=0.05)
+    ap.add_argument("--gap", type=float, default=1.0, help="window ends this many seconds before speech")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.split == "test" and not a.confirm_test:
@@ -205,7 +230,7 @@ def main():
                 items[it["item_id"]] = it
     out = [f"test plan analysis, split {a.split}: {len(items)} items, "
            f"{len({it['recording_id'] for it in items.values()})} sessions; "
-           f"bootstrap {a.boot} resamples, seed {a.boot_seed}"]
+           f"bootstrap (intervals only) {a.boot} resamples, seed {a.boot_seed}"]
     if a.split == "dev":
         out.append("DEV REHEARSAL: dev chose this plan, so every number here is exploratory.")
     for f in FIELDS:
@@ -223,11 +248,16 @@ def main():
 
     out.append("")
     out.append("1. PRIMARY  (A = no_recipe, B = novideo_norecipe; two-sided, alpha "
-               f"{a.alpha}, bootstrap p)")
+               f"{a.alpha}, exact session sign-flip p)")
     prim = compare("no_recipe vs novideo_norecipe", P["no_recipe"], P["novideo_norecipe"], items, "step",
                    "changed", a)
     out.append("  " + fmt(prim))
-    passed = prim["p"] < a.alpha
+    out.append(f"  k = {prim['sessions']} sessions with changed step items; smallest possible p = "
+               f"{2 / 2 ** prim['sessions']:.4f}")
+    if prim["sessions"] < MIN_K:
+        out.append(f"  k < {MIN_K}: by the plan, the dish-grouped CV comparison is the primary instead; "
+                   "this row is exploratory")
+    passed = prim["sessions"] >= MIN_K and prim["p"] < a.alpha
     out.append(f"  primary {'PASSES' if passed else 'does not pass'}")
 
     fam = [
@@ -238,12 +268,6 @@ def main():
         ("no_recipe vs novideo_norecipe", P["no_recipe"], P["novideo_norecipe"], "same"),
     ]
     sec = [compare(n, A, B, items, "step", g, a) for n, A, B, g in fam]
-    truth = {i: it["dish_id"] for i, it in items.items()}
-    dish_model = {i: {"dish": r["dish"] == truth[i]} for i, r in inf.items() if "dish" in r}
-    if a.dish_prior:
-        prior = read_jsonl(a.dish_prior, keep=set(items))
-        dish_prior = {i: {"dish": r["dish_prior_pred"] == truth[i]} for i, r in prior.items()}
-        sec.append(compare("dish top-1: main inferred vs prior", dish_model, dish_prior, items, "dish", "all", a))
     out.append("")
     out.append("2. SECONDARY  (Holm within the family" + (", tested" if passed else
                "; the primary did not pass, so these are EXPLORATORY: raw p, no claims") + ")")
@@ -251,16 +275,7 @@ def main():
     for r, pa, rj in zip(sec, adj, rej):
         tail = f"  Holm p {pa:.3f} {'reject' if rj else 'keep'}" if passed else ""
         out.append("  " + fmt(r) + tail)
-    if not a.dish_prior:
-        out.append(f"  family incomplete: dish top-1 vs prior needs --dish-prior; Holm above is over {len(sec)}")
-        sums = [json.load(open(os.path.join(runs["main"], f"seed{s}", "summary.json")))[f"{a.split}_inferred"]
-                for s in seeds]
-        out.append("  dish top-1 per seed (summary.json, not paired): model "
-                   + " / ".join(f"{100 * s['dish_r1']:.1f}" for s in sums) + ", prior "
-                   + " / ".join(f"{100 * s['dish_prior_r1']:.1f}" for s in sums))
-    dm = [r["dish"] for r in dish_model.values()]
-    out.append(f"  dish top-1, main seed-combined (majority vote): {100 * sum(dm) / len(dm):.1f}% of {len(dm)}")
-    out.append("  main, inferred recipe, step accuracy (reported, not tested):")
+    out.append("  main, inferred recipe, step accuracy (secondary, reported outside Holm, no test):")
     for g in ("same", "changed", "all"):
         v = [inf[i]["step"] for i, it in items.items() if i in inf and "step" in inf[i]
              and (g == "all" or group(it, "step") == g)]
@@ -276,6 +291,38 @@ def main():
                 r = compare(name, A, B, items, f, g, a)
                 if r:
                     out.append("  " + fmt(r))
+    out.append("")
+    out.append("  dish top-1, main inferred mode (seed-combined by majority vote) vs zero-shot prior, per session:")
+    truth = {i: it["dish_id"] for i, it in items.items()}
+    prior = read_jsonl(a.dish_prior, keep=set(items)) if a.dish_prior else {}
+    per = {}
+    for i, it in items.items():
+        if i not in inf or "dish" not in inf[i]:
+            continue
+        r = per.setdefault(it["recording_id"], [0, 0, 0])
+        r[0] += inf[i]["dish"] == truth[i]
+        r[1] += i in prior and prior[i]["dish_prior_pred"] == truth[i]
+        r[2] += 1
+    for k, rid in enumerate(sorted(per)):
+        m, q, n = per[rid]
+        out.append(f"    session {k + 1:>2}: model {m:>3}/{n:<3} prior " + (f"{q:>3}/{n}" if prior else "n/a"))
+    m, q, n = (sum(v[j] for v in per.values()) for j in range(3))
+    wins = sum(v[0] > v[1] for v in per.values())
+    loss = sum(v[0] < v[1] for v in per.values())
+    out.append(f"    all     : model {m}/{n} = {100 * m / n:.1f}%" + (
+        f", prior {q}/{n} = {100 * q / n:.1f}%; sessions model above prior {wins}, below {loss}, "
+        f"tied {len(per) - wins - loss}" if prior else " (prior needs --dish-prior)"))
+    out.append("  dish top-1 by elapsed time (minutes since session start at the window end; description only):")
+    bins = ((0, 5), (5, 15), (15, None))
+    for lo, hi in bins:
+        sel = [i for i, it in items.items() if i in inf and "dish" in inf[i]
+               and lo <= max(it["cutoff_time"] - a.gap, 0.5) / 60 < (hi or float("inf"))]
+        if not sel:
+            continue
+        m = sum(inf[i]["dish"] == truth[i] for i in sel)
+        q = sum(prior[i]["dish_prior_pred"] == truth[i] for i in sel if i in prior)
+        out.append(f"    {lo:>2}-{hi or 'end'} min: n {len(sel):>3}  model {100 * m / len(sel):5.1f}%"
+                   + (f"  prior {100 * q / len(sel):5.1f}%" if prior else ""))
     out.append("  not yet run: items where both auditors agree the speaker is right (after the audit)")
 
     text = "\n".join(out)
