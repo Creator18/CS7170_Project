@@ -53,11 +53,17 @@ targets only.
         --feats runs/feats/siglip2 --dense runs/dense/qwen8b --sensors runs/sensors \\
         --graphs labels/recipes/graphs --imap labels/recipes/instruction_map --out runs/train/base
 
-Ablations: --no-recipe, --no-history, --no-motion, --progress-weight 0, --progress-oracle (true progress
+Ablations: --vlm-progress (progress features from the dense VLM labels as input), --no-recipe, --no-history, --no-motion, --progress-weight 0, --progress-oracle (true progress
 as input: upper bound, uses speech), --views leader / helper, --slots full / wrist_l,wrist_r,
 --aux none / dense / gaze, --no-video (recipe, time and options only).
 Outputs in OUT: args.json, log.jsonl, best.pt, pred_{dev,test}[_inferred].jsonl, tf_{dev,test}.jsonl,
 summary.json.
+
+Evaluate a finished run again without training, choosing the dish for the inferred recipe from the
+zero-shot prior instead of the trained dish head (run from the data root; RUN is left untouched):
+
+    python -I scripts/train_intent.py --from-run RUN --dish-source prior --out OUT
+Outputs in OUT: pred_{dev,test}_inferred_prior.jsonl, summary_prior.json, args_prior.json.
 """
 import argparse
 import json
@@ -352,6 +358,21 @@ class Data:
                 r = json.loads(l)
                 self.tf.setdefault(r["item_id"], []).append(r)
 
+    def vlm_progress(self, rid, t):
+        """Per recipe step, from the dense VLM step labels only (video, no speech), using windows that end at
+        least 2 s before t: share of the last 20 s and 60 s, log count so far, done (>= --min-dense time
+        steps), and whether the step requires the most labelled step of the last 60 s. (S, 5) float32."""
+        R = self.recipe[self.dish_of[rid]]
+        cum = self.cum[rid]
+        e = int(np.clip(math.floor((t - 2.0) * HZ), 0, len(cum) - 1))
+        c = cum[e].astype(np.float32)
+        now = c - cum[max(0, e - 20 * HZ)]
+        rec = c - cum[max(0, e - 60 * HZ)]
+        cur = int(rec.argmax()) if rec.sum() else -1
+        after = np.array([cur >= 0 and cur in R.parents[k] for k in range(len(c))], np.float32)
+        return np.stack([now / max(1.0, now.sum()), rec / max(1.0, rec.sum()), np.log1p(c / HZ),
+                         (c >= self.a.min_dense).astype(np.float32), after], 1).astype(np.float32)
+
     def progress(self, rid, t):
         """(started, active) over the session's recipe steps, and (started, active) of a variation, at t."""
         a = self.a
@@ -409,6 +430,8 @@ class Data:
         s["minutes"] = end_s / 60.0
         st, ac, var = self.progress(rid, end_s)
         s["prog"] = torch.from_numpy(np.stack([st, ac], 1))
+        if a.vlm_progress:
+            s["vprog"] = torch.from_numpy(self.vlm_progress(rid, end_s))
         s["var"] = torch.from_numpy(var)
         s["dish"] = s["true_dish"] = self.dish_of[rid]
         s["item"] = item
@@ -447,6 +470,8 @@ class Model(nn.Module):
         self.rpos = nn.Embedding(MAX_POS, d)
         self.rdepth = nn.Embedding(MAX_DEPTH, d)
         self.roracle = nn.Embedding(4, d)  # started x active, only with --progress-oracle
+        if a.vlm_progress:  # progress read from the dense VLM step labels, an input (no speech)
+            self.vproj = nn.Sequential(nn.Linear(5, d), nn.GELU(), nn.Linear(d, d))
         self.var_tok = nn.Parameter(torch.randn(d) * 0.02)
         layer = nn.TransformerEncoderLayer(d, a.heads, 4 * d, a.dropout, batch_first=True, norm_first=True)
         self.enc = nn.TransformerEncoder(layer, a.layers, enable_nested_tensor=False)
@@ -517,6 +542,8 @@ class Model(nn.Module):
                 self.rkind(r["kind"]) + self.rpos(r["pos"]) + self.rdepth(r["depth"]) + self.type_emb[3]
             if a.progress_oracle:
                 rt = rt + self.roracle(b["prog"][..., 0].long() * 2 + b["prog"][..., 1].long())
+            if a.vlm_progress:
+                rt = rt + self.vproj(b["vprog"])
             rt = torch.cat([rt, (self.var_tok + self.type_emb[3]).expand(B, 1, -1)], 1)
             parts.append(rt)
             masks.append(torch.cat([b["rmask"], torch.ones(B, 1, dtype=torch.bool, device=dev)], 1))
@@ -604,6 +631,9 @@ def collate(samples, data, a, dev):
     b["rmask"] = pad_stack([torch.ones(len(r["kind"]), dtype=torch.bool) for r in recs], False).to(dev)
     b["prog"] = pad_stack([s["prog"] if s["dish"] == s["true_dish"] else torch.zeros(len(r["kind"]), 2, dtype=torch.bool)
                            for s, r in zip(samples, recs)], False).to(dev)
+    if a.vlm_progress:  # the VLM labels refer to the true recipe's steps: none when another dish is used
+        b["vprog"] = pad_stack([s["vprog"] if s["dish"] == s["true_dish"] else torch.zeros(len(r["kind"]), 5)
+                                for s, r in zip(samples, recs)]).to(dev)
     b["prog_ok"] = torch.tensor([s["dish"] == s["true_dish"] for s in samples], device=dev)
     b["var"] = torch.stack([s["var"] for s in samples]).to(dev)
     b["dish_y"] = torch.tensor([data.dish_index[s["true_dish"]] for s in samples], device=dev)
@@ -824,6 +854,7 @@ def evaluate(model, data, items, a, dev, mode="given"):
             dl = model.dish_logits(o["dish"], data.dish_emb.to(dev), b["zvec"])
             top = dl.topk(5, dim=1).indices.cpu()
             ptop = (b["zvec"] @ data.dish_emb.to(dev).T).topk(5, dim=1).indices.cpu()  # zero-shot prior alone
+            use = ptop if a.dish_source == "prior" else top  # dish that picks the inferred recipe
             for bi, s in enumerate(samples):
                 y = data.dish_index[s["true_dish"]]
                 dish["r1"].append(int(top[bi, 0]) == y)
@@ -833,12 +864,12 @@ def evaluate(model, data, items, a, dev, mode="given"):
                 dish["minutes"].append(s["minutes"])
             if mode == "inferred" and not a.no_recipe:
                 for bi, s in enumerate(samples):
-                    s["dish"] = data.dishes[int(top[bi, 0])]
+                    s["dish"] = data.dishes[int(use[bi, 0])]
                     dish["same"].append(s["dish"] == s["true_dish"])
                 b = collate(samples, data, a, dev)
                 o = model(b)
             tg = item_targets(samples, data, dev)
-            rec = [{"item_id": it["item_id"], "dish_pred": data.dishes[int(top[bi, 0])]} for bi, it in enumerate(chunk)]
+            rec = [{"item_id": it["item_id"], "dish_pred": data.dishes[int(use[bi, 0])]} for bi, it in enumerate(chunk)]
             for fld in FIELDS:
                 if fld not in tg:
                     continue
@@ -958,11 +989,47 @@ def rounded(acc):
     return {k: round(v, 4) if isinstance(v, float) else v for k, v in acc.items()}
 
 
+def pick_device():
+    import os
+    if os.environ.get("CS7170_DEVICE"):
+        return os.environ["CS7170_DEVICE"]
+    if torch.cuda.is_available():
+        return "cuda"
+    if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def eval_only(a):
+    """Score a trained run in inferred mode with the chosen dish source; no training. Writes
+    pred_{dev,test}_inferred_<source>.jsonl and summary_<source>.json to OUT (the run folder is not touched)."""
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"args_{a.dish_source}.json").write_text(json.dumps(vars(a), indent=1))
+    torch.manual_seed(a.seed)
+    dev = pick_device()
+    data = Data(a)
+    model = Model(a).to(dev)
+    model.load_state_dict(torch.load(Path(a.from_run) / "best.pt", map_location=dev))
+    summary = {"from_run": a.from_run, "dish_source": a.dish_source}
+    for s in ("dev", "test"):
+        items = [it for it in data.items if it["split"] == s]
+        acc, preds, _ = evaluate(model, data, items, a, dev, "inferred")
+        key = f"{s}_inferred"
+        summary[key] = rounded(acc)
+        summary[key]["n"] = len(items)
+        with open(out / f"pred_{key}_{a.dish_source}.jsonl", "w") as f:
+            for r in preds:
+                f.write(json.dumps(r) + "\n")
+    (out / f"summary_{a.dish_source}.json").write_text(json.dumps(summary, indent=1))
+    print("summary", json.dumps(summary), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--items", required=True)
+    ap.add_argument("--items", help="required unless --from-run")
     ap.add_argument("--tf-items", default="runs/tf_v1/items.jsonl", help="true/false statements for evaluation")
-    ap.add_argument("--feats", required=True)
+    ap.add_argument("--feats", help="required unless --from-run")
     ap.add_argument("--dense", default="runs/dense/qwen8b")
     ap.add_argument("--sensors", default="runs/sensors")
     ap.add_argument("--graphs", default="labels/recipes/graphs")
@@ -983,6 +1050,9 @@ def main():
     ap.add_argument("--offrecipe-weight", type=float, default=0.5)
     ap.add_argument("--tf-weight", type=float, default=0.5)
     ap.add_argument("--progress-oracle", action="store_true", help="true progress as input (upper bound)")
+    ap.add_argument("--vlm-progress", action="store_true",
+                    help="progress features from the dense VLM step labels as input (video only; the VLM saw the "
+                         "true recipe, so this is a given-recipe input)")
     ap.add_argument("--no-recipe", action="store_true")
     ap.add_argument("--no-history", action="store_true")
     ap.add_argument("--no-motion", action="store_true")
@@ -1002,12 +1072,27 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--wd", type=float, default=0.05)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--dish-source", choices=("model", "prior"), default="model",
+                    help="dish that picks the recipe in inferred mode: the trained dish head or the zero-shot prior")
+    ap.add_argument("--from-run", default=None,
+                    help="evaluate only: load RUN/args.json and RUN/best.pt, score inferred mode on dev and test")
     a = ap.parse_args()
+    if not a.from_run and not (a.items and a.feats):
+        ap.error("--items and --feats are required (unless --from-run)")
     a.views = a.views.split(",")
     a.slots = a.slots.split(",")
     a.aux = [] if a.aux == "none" else a.aux.split(",")
+    if a.from_run:
+        keep = {"out", "from_run", "dish_source", "batch"}
+        for k, v in json.loads((Path(a.from_run) / "args.json").read_text()).items():
+            if k not in keep:
+                setattr(a, k, v)
+    if a.dish_source == "prior" and a.no_video:
+        ap.error("--dish-source prior needs video features (the prior is image-text similarity)")
+    if a.from_run:
+        return eval_only(a)
     if a.no_recipe:
-        a.progress_weight, a.progress_oracle = 0.0, False
+        a.progress_weight, a.progress_oracle, a.vlm_progress = 0.0, False, False
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "args.json").write_text(json.dumps(vars(a), indent=1))
@@ -1015,12 +1100,18 @@ def main():
     np.random.seed(a.seed)
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    dev = pick_device()
 
     data = Data(a)
     by = {s: [it for it in data.items if it["split"] == s] for s in ("train", "dev", "test")}
     print({s: len(v) for s, v in by.items()}, f"tf statements for {len(data.tf)} items", flush=True)
     train_rids = sorted({it["recording_id"] for it in by["train"]})
+    # random target-only windows stay inside the training part of a session: a session that also has
+    # dev or test items (within-session splits) is sampled only up to its last train cutoff
+    split_rids = {it["recording_id"] for it in by["dev"] + by["test"]}
+    aux_end = {rid: data.T[rid] / HZ for rid in train_rids}
+    for rid in split_rids & set(aux_end):
+        aux_end[rid] = max(it["cutoff_time"] - a.gap for it in by["train"] if it["recording_id"] == rid)
     model = Model(a).to(dev)
     print(f"{sum(p.numel() for p in model.parameters()) / 1e6:.2f}M parameters on {dev}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
@@ -1040,7 +1131,7 @@ def main():
                        for it in order[i:i + a.batch]]
             for _ in range(a.aux_windows):
                 rid = random.choice(train_rids)
-                samples.append(data.sample(rid, random.uniform(a.window / 2, data.T[rid] / HZ)))
+                samples.append(data.sample(rid, random.uniform(min(a.window / 2, aux_end[rid]), aux_end[rid])))
             b = collate(samples, data, a, dev)
             o = model(b)
             losses = {}

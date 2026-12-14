@@ -29,6 +29,9 @@ It then answers three five-option questions: which recipe step, which kind of ac
 | frames before each cutoff | `scripts/extract_frames.py` | `runs/mc_v2/frames_w32/` |
 | blind and zero-shot video scoring | `scripts/blind_llm.py` (`--frames` for video) | `runs/mc_v2/{blind,video_w32}/` |
 | cluster env and jobs (Explorer) | `scripts/cluster/` | |
+| post-hoc: combine trained and zero-shot scores, prerequisite rule | `scripts/posthoc_combine.py` | printed table |
+| post-hoc: step tracker from the dense video labels (`--loso` for leave-one-session-out) | `scripts/step_tracker.py` | printed table, per-item logits |
+| known-recipe, new-video split (earlier cutoffs train, later test) | `scripts/make_within_split.py` | `runs/within/items.jsonl` |
 
 The recipe graphs are generic: one agent identified each dish from the transcripts, and a second agent that never saw the recordings wrote the recipe from the dish name only, so recipes carry no session-specific information. Each step has a kind, its true prerequisites and a visible checkpoint.
 
