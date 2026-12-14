@@ -60,6 +60,17 @@ Exploratory. Step accuracy, reliable sessions only; diff = video minus blind. Ou
 
 ## 4. Trained models on dev: the 12-config grid and the sweeps
 
+What each trained config sees (from `scripts/train_intent.py`; `--no-video` zeroes the recent video and motion tokens, the history tokens and the video-based dish prior; `--no-recipe` drops the recipe tokens). Every config also has the answer options (step text, object name and action class embeddings) and learned per-question priors. The best epoch of every run is chosen on dev mean accuracy.
+
+| config | recent video and motion | history | recipe | minutes elapsed | options |
+|---|---|---|---|---|---|
+| main | yes | yes | yes | yes | yes |
+| no_video | no | no | yes | yes | yes |
+| no_recipe | yes | yes | no | yes | yes |
+| novideo_norecipe | no | no | no | yes | yes |
+
+For comparison, the zero-shot runs see the dish name, recipe text, minutes elapsed and options (blind), plus two 32 s clips (video). Exploratory: novideo_norecipe, which sees only minutes elapsed and the options, reaches 40.5% on test changed steps (section 5) and 42.5% in CV (section 6), against 38.0% for zero-shot video on test changed steps.
+
 Exploratory (dev chose the test plan). 6 dev sessions, 118 items (step: 39 same, 50 changed). Accuracy is mean over 3 seeds; the paired rows are seed-combined, McNemar. Outputs: `grid_dev/collect_dev.txt`, `grid_dev/main_vs_no_video_combined.txt`, `grid_dev/collect_dev_inferred.txt`, `sweeps/<sweep>/collect_dev.txt`, `sweeps/<sweep>/*_combined.txt`; runs in `runs/train/` and `runs/<sweep>/`.
 
 Grid, given recipe, mean step / action / object accuracy (3 seeds): main 47.9 / 42.9 / 47.0; no_video 52.1 / 37.0 / 41.5; no_recipe 57.3 / 43.2 / 44.1; no_history 53.9 / 39.5 / 45.8; progress_oracle 60.7 / 45.5 / 45.2; the view and module ablations fall between 46.8 and 50.6 on step. With the recipe inferred, main step is 47.6% and no_video 28.8%.
@@ -84,7 +95,7 @@ no_recipe vs novideo_norecipe (the later primary pair), dev, seed-combined: chan
 
 Scored once on test (11 sessions, 157 items) at commit 1d4fb21, with `test_plan_analysis.py --confirm-test`. Output: `test/test_plan_test.txt`, provenance in `test/RUN_INFO.txt`.
 
-**Primary:** no_recipe vs novideo_norecipe, step, changed, seed-combined, given recipe. n 79, k 11. 35.4% vs 40.5%, diff -5.1 [-15.2, +3.0], **sign-flip p 0.44**, McNemar 6:10 (p 0.45). **Does not pass.**
+**Primary:** no_recipe vs novideo_norecipe, step, changed, seed-combined (neither config uses a recipe). n 79, k 11. 35.4% vs 40.5%, diff -5.1 [-15.2, +3.0], **sign-flip p 0.44**, McNemar 6:10 (p 0.45). **Does not pass.**
 
 Planned secondaries, now exploratory (raw p):
 
@@ -173,12 +184,13 @@ Per-session accuracy spans most of the 0 to 100% range, and pooled fold accuracy
 ## Main claims
 
 1. **Zero-shot video beats recipe-only, including on changed steps.** Across the 42 reliable sessions, video vs blind on step: same 53.0 vs 26.7 (sign-flip p 0.00015), changed 41.4 vs 30.1 (p 0.0006); the same holds on the 25 train sessions alone (sections 2 and 3). The changed-step gain is significant on train and on the 42 pooled sessions, but small and not significant on test alone (38.0 vs 32.9, McNemar p 0.56).
-2. **A trained model without video matches it on changed steps, and adding video to the trained model doesn't help.** Trained no_video vs zero-shot video on changed steps: 45.5 vs 41.4 (p 0.28, section 7). main vs no_video on changed steps: test 39.2 vs 46.8 (p 0.43), CV 44.6 vs 45.0 (p 1.0), and no dev run or sweep in which video helps (sections 4 to 6).
+2. **A trained model without video does at least as well as it on changed steps, and adding video to the trained model doesn't help.** Trained no_video vs zero-shot video on changed steps: 45.5 vs 41.4 (p 0.28, section 7); zero-shot's advantage is at most +2.5 points (CI -11.1 to +2.5). main vs no_video on changed steps: test 39.2 vs 46.8 (p 0.43), CV 44.6 vs 45.0 (p 1.0), and no dev run or sweep in which video helps (sections 4 to 6).
 3. **No evidence of reading intent cues.** The pre-registered primary failed (35.4 vs 40.5, p 0.44); CV shows no changed-step gain (42.9 vs 42.5); shortening the lead time to the instruction from 60 s to 1 s does not make video help; and on the gesture set the pre-stated gesture-vs-speech test is not significant (p 0.15), with video at chance on gesture-only objects (sections 4, 5, 6 and 8).
 4. **Sessions vary far more than any effect.** Per-session step accuracy runs from 0 to 100% and pooled fold accuracy from 33 to 65%, while every trained-model video or recipe effect on test and in CV is within about 11 points and none survives a session-level test (sections 5, 6 and 9).
 
 ## Caveats
 
+- Dev also chose each run's best epoch (best dev mean accuracy), so dev accuracies are optimistic. This helps explain main's drop from about 48% step on dev (seed mean; 44.9% seed-combined) to 37.0% on test.
 - Labels are model-made; the two-person audit is not done yet, and the planned check on audit-agreed items has not been run.
 - Few sessions: test has 11, dev 6, so the smallest possible sign-flip p on test is 0.001 and bootstrap intervals are narrow approximations.
 - The gesture set maps CoMind verbs to action classes by hand, reuses a prompt written for leader instructions, and has only 12 items with no cue.
