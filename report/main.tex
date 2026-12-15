@@ -58,7 +58,9 @@ a multinomial logistic regression on dense video pseudo-labels of the recipe ste
 with our model reaches 59.3\% on test (\pval{0.020}), and on its own beats zero-shot under leave-one-session-out
 evaluation (52.7\% vs 43.8\%, 17 sessions, \pval{0.021}; over all 53 sessions 50.4\% vs 44.7\%, session-level
 \pval{0.063}). Grouping questions by the previous instruction, its gain is on continuing steps (66.3\% vs
-51.6\%); at step transitions no model does well (42.6\% vs 38.0\%), which is where the open problem lies.
+51.6\%); at step transitions no model does well (42.6\% vs 38.0\%). Yet the signal for transitions is in the
+video: over the 42 sessions with reliable labels, video lifts zero-shot at step transitions from 30.1\% to
+41.4\% (session-level \pval{0.0006}). Modelling transitions is the next step.
 \end{abstract}
 
 \section{Introduction}
@@ -337,7 +339,13 @@ model that was given the recipe. The dashed line marks zero-shot; chance is 20\%
 \textbf{Video helps the zero-shot model.} With the two silent clips, Qwen3-VL-4B's step accuracy on test rises
 from 31.9\% to 48.9\% ($n\,{=}\,135$; 37 questions right only with video, 14 only without, \pval{0.002}), and
 action from 24.8\% to 34.4\% (\pval{0.006}, $n\,{=}\,157$). Object rises from 34.2\% to 39.4\% and is not
-significant (\pval{0.22}). Getting all three right is rare: 8.9\% with video.
+significant (\pval{0.22}). Getting all three right is rare: 8.9\% with video. The gain is largest on continuing
+steps (64.3\% vs 30.4\% on test, $n\,{=}\,56$, \pval{0.0002}) and small on test step transitions (38.0\% vs
+32.9\%, $n\,{=}\,79$, \pval{0.56}). Because the zero-shot model is not trained, every session is a fair test of
+it; over the 42 sessions with reliable speaker labels (all splits), video lifts it on continuing steps
+(53.0\% vs 26.7\%, $n\,{=}\,202$, sign-flip over 35 sessions \pval{0.00015}) and at step transitions too
+(41.4\% vs 30.1\%, $n\,{=}\,319$, 61 vs 25, sign-flip over 42 sessions \pval{0.0006}). The muted video therefore
+carries information about the next request, including which step comes next.
 
 \textbf{Our trained model loses on step and is close elsewhere.} Our model reaches 37.0\% on test step, both
 as the mean of three seeds (30.4, 43.7, 37.0) and with the seeds' logits combined, against zero-shot's 48.9\%
@@ -499,7 +507,9 @@ continuing steps, 95 questions (42\%), the tracker is right 66.3\% of the time a
 42.6\% against 38.0\% (21 vs 15, \pval{0.41}). A trained model without video, given only the recipe, elapsed
 time and the options, does about as well at transitions (45.5\% vs 41.4\% for zero-shot over 42 sessions,
 session-level \pval{0.28}). So tracking tells us which step the cooks are on, and none of our models yet
-predicts reliably which step they move to next.
+predicts reliably which step they move to next. The information is there, though: the same zero-shot model
+is 11 points better at transitions with video than without (Section~\ref{sec:planned}). What our models lack
+is a way to use it.
 
 \subsection{Failure cases of the trained model}
 \label{sec:failtrained}
@@ -538,9 +548,10 @@ is in the appendix). We did not fine-tune the large video model.
 A small model trained to anticipate a leader's requests did not beat a zero-shot video model, and gained
 nothing from the video. What it lacked was knowing where the cooks are in the recipe: given that state, or a
 simple tracker of it, it passes zero-shot, though the tracker results are post hoc. The tracker's gain comes
-from instructions that continue the current step; at step transitions no model we tried does well. On CoMind,
+from instructions that continue the current step; at step transitions no model we tried does well, although video carries signal there (zero-shot gains 11
+points over 42 sessions). On CoMind,
 tracking task progress helps predict a partner's next request, and predicting where the cooks move next remains
-open. Three next steps follow: an 8B zero-shot baseline and simple video-only heuristics to calibrate the
+open. Since we know where the signal is, three next steps follow: an 8B zero-shot baseline and simple video-only heuristics to calibrate the
 tracker; pseudo-labels made without giving the labelling model the recipe; and a model of step transitions
 from recipe order and timing.
 
