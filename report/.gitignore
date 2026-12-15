@@ -1,0 +1,6 @@
+# CoMind video frames used in Figure 1; not redistributed (see CLAUDE.md)
+figures/*.jpg
+# LaTeX build files
+*.aux
+*.log
+*.out
